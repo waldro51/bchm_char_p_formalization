@@ -1,0 +1,30 @@
+name = "BCHMCharP"
+defaultTargets = ["Main", "BCHM"]
+platformIndependent = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "Stacks"
+path = "Stacks"
+
+[[lean_lib]]
+name = "Main"
+
+[[lean_lib]]
+name = "BCHM"
+globs = ["BCHM.+"]
+
+[[lean_lib]]
+name = "BCHM_google"
+
+[[lean_lib]]
+name = "CanonicalRingChallenge"
+
+[[lean_lib]]
+name = "CanonicalRingChallengeSolved"
+globs = ["CanonicalRingChallengeSolved", "CanonicalProof.+"]

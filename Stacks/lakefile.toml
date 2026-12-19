@@ -1,0 +1,70 @@
+name = "Stacks"
+version = "0.1.0"
+defaultTargets = ["StacksCore", "StacksFrontier", "Stacks"]
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+weak.linter.overlappingInstances = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "6b934b0b2183659763bd0716608b0d4dd9a81cb4" # last Mathlib commit on v4.37.0-rc1 so far (master, 2026-12-02)
+
+[[lean_lib]]
+name = "StacksCore"
+roots = ["StacksCore"]
+
+[[lean_lib]]
+name = "StacksFrontier"
+roots = ["StacksFrontier"]
+# Mathlib's `linter.longDeclaration` (mathlib4#45388, in mathlibStandardSet since the v4.37.0-rc1 bump) flags
+# 746 StacksFrontier declarations (697 files) over 200 code lines. Until they are split, the linter is off for
+# this library only (`StacksCore/` has no long declarations and keeps it).
+leanOptions.weak.linter.longDeclaration = false
+
+[[lean_lib]]
+name = "Stacks"
+roots = ["Stacks"]
+
+# Checking the tensor–Hom comparison against this pinned mathlib exceeds the default heartbeat budget.
+[[lean_lib]]
+name = "StacksInternalHom"
+roots = ["StacksFrontier.Topology.Sheaves.Modules.TensorAndDuals.InternalHom"]
+weakLeanArgs = ["-DmaxHeartbeats=1600000"]
+leanOptions.weak.linter.longDeclaration = false
+
+# Specialize the tensor comparison without expanding the gluing map in the kernel.
+[[lean_lib]]
+name = "StacksMilnorRelative"
+roots = ["StacksFrontier.RingTheory.MilnorPatching.Relative"]
+srcDir = "Overrides"
+leanOptions.weak.linter.longDeclaration = false
+
+# Keep the composition maps abstract during the affine specialization.
+[[lean_lib]]
+name = "StacksAffinePullbackCocycle"
+roots = ["StacksFrontier.AlgebraicGeometry.Perfect.AffinePullbackComparisonCocycle"]
+srcDir = "Overrides"
+leanOptions.weak.linter.longDeclaration = false
+
+# Compose the functors before specializing to the étale topos.
+[[lean_lib]]
+name = "StacksProperCohomologyExt"
+roots = ["StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.ProperCohomologyExtComparison"]
+srcDir = "Overrides"
+leanOptions.weak.linter.longDeclaration = false
+
+# Prove naturality of the composed maps before instantiating the sheaf functors.
+[[lean_lib]]
+name = "StacksLimitHigherDirectImage"
+roots = ["StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImage"]
+srcDir = "Overrides"
+leanOptions.weak.linter.longDeclaration = false

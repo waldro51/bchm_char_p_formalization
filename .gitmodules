@@ -1,0 +1,4 @@
+[submodule "Stacks/Upstream"]
+	path = Stacks/Upstream
+	url = https://github.com/AxiomMath/Stacks.git
+	shallow = true
