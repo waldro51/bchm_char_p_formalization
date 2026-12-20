@@ -57,6 +57,14 @@ challenge in memory, checks the eleven definitions in both conditional
 files, and compares the corollary and the Stacks overrides to upstream.
 These are text checks. Only Lean can check elaboration and the proof.
 
+## Small checks before the full run
+
+See [preflight tests](comparator/preflight/README.md) for a source check
+that downloads only seven files, a Lean-core comparator test with positive
+and negative controls, and a ten-file test against prebuilt Mathlib.
+The latter checks the interface and six actual proof files changed in the
+resolution port. Neither compiler test has been run on this branch.
+
 ## What the solution imports
 
 1. [ResolutionProof.lean](ResolutionProof.lean) imports upstream
@@ -97,7 +105,7 @@ run to exclude artifacts from prior experiments.
 
 | Command from the root | What it checks |
 | --- | --- |
-| `lake build ResolutionInterface` | Optional early check that the resolution hypothesis and upstream proposition agree by `rfl`. Imports Mathlib and the statements, without the two large proof trees. A cold Mathlib build can still be expensive. |
+| `lake build ResolutionInterface` | Optional early check that the resolution propositions and the resulting canonical ring statement agree by `rfl`. Imports Mathlib and the statements, without the two large proof trees. A cold Mathlib build can still be expensive. |
 | `lake comparator --config comparator-resolution.json` | Checks precisely `Desingularization.logResolutionFFiniteField` against the [standalone challenge](comparator/resolution/Challenge.lean) using the shared root toolchain. |
 | `lake comparator --config comparator.json` | Checks the [conditional result](COMPARATOR.md) independently. |
 | `lake comparator --config comparator-unconditional.json` | Checks the complete proof against the Mathlib-only unconditional statement. |
