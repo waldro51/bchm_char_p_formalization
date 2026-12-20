@@ -1,8 +1,7 @@
 # Comparator test: resolution of singularities, on its own
 
-This directory is step one towards an unconditional comparator test of the
-canonical ring theorem. It tests the one statement our proof assumes, and
-nothing of ours:
+This directory tests the one statement our proof assumes, and nothing of
+ours. It does not depend on the port described in `UNCONDITIONAL.md`:
 
 ```lean
 theorem Desingularization.logResolutionFFiniteField : LogResolutionFFiniteField
@@ -134,4 +133,4 @@ A pass here certifies resolution under Lean 4.33.1 and Mathlib
 Lean 4.37.0-rc1 and Mathlib `6b934b0b2183`. The definitions have the same
 text, but nothing here proves they are the same terms across the two Mathlib
 versions. Closing that needs one build containing both, which means porting
-one side. That is the next step on this branch.
+the library. See `UNCONDITIONAL.md` at the top of the repository.

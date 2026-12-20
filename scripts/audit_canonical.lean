@@ -15,7 +15,7 @@ compared by reflexivity. Its admitted proof must be unreachable.
 universe u
 
 example : CanonicalResolution.LogResolutionFFiniteField.{u} =
-    Desingularization.LogResolutionFFiniteField.{u} := rfl
+    ResolutionInput.LogResolutionFFiniteField.{u} := rfl
 
 #print axioms CanonicalRingChallenge
 
@@ -35,7 +35,7 @@ run_cmd do
     todo := todo.pop
     if seen.contains n then continue
     seen := seen.insert n
-    if n == `Desingularization.logResolutionFFiniteField || n == `BCHM.theorem_1_2 then
+    if n == `ResolutionInput.logResolutionFFiniteField || n == `BCHM.theorem_1_2 then
       throwError "Unexpected dependency on {n}."
     let some c := env.find? n | throwError "Missing declaration {n}."
     if let .axiomInfo _ := c then

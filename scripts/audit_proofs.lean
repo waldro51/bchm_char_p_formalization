@@ -13,7 +13,7 @@ Use `#print axioms BCHM.theorem_1_2` as well for external dependencies.
 
 open Lean
 
-private def resolution := `Desingularization.logResolutionFFiniteField
+private def resolution := `ResolutionInput.logResolutionFFiniteField
 private def target := `BCHM.theorem_1_2
 
 def main : IO Unit := do
