@@ -1,0 +1,31 @@
+name = "ResolutionComparator"
+defaultTargets = ["Challenge"]
+
+# The same options as the resolution library's own lakefile, so that the
+# challenge definitions are elaborated exactly as upstream elaborates them.
+[leanOptions]
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+# The resolution-of-singularities library, pinned to one commit.
+# It brings its own Mathlib (0df444a360eaa60ab8c11dca51a86af692955474).
+[[require]]
+name = "Desingularization"
+git = "https://github.com/CBirkbeck/resolutionOfSingularities"
+rev = "f9d0f3ea45aac15c4ff1b89bf742a005a3d52b92"
+
+# Trusted: the statement. Imports Mathlib only.
+[[lean_lib]]
+name = "Challenge"
+
+# Untrusted: the proof, importing only the modules this one result needs.
+[[lean_lib]]
+name = "Solution"
+
+# Untrusted: the proof, taken from upstream's own Main.lean (whole library).
+[[lean_lib]]
+name = "SolutionUpstream"
+
+# A deliberately wrong solution. The comparator must reject it.
+[[lean_lib]]
+name = "NegativeControl"
