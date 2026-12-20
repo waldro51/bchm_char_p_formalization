@@ -1,0 +1,31 @@
+name = "StatementNew"
+defaultTargets = ["Challenge", "CanonicalRingChallenge"]
+
+# Lean 4.37.0-rc1 and the Mathlib this repository is pinned to, with this
+# repository's options.
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "6b934b0b2183659763bd0716608b0d4dd9a81cb4"
+
+# The same statement file as in the old environment.
+[[lean_lib]]
+name = "Challenge"
+
+# This repository's own challenge, whose first hypothesis restates it.
+[[lean_lib]]
+name = "CanonicalRingChallenge"
+
+# The unconditional challenge, and a stand-in for its solution that imports
+# all of Mathlib (see WiringProbe.lean).
+[[lean_lib]]
+name = "CanonicalRingUnconditional"
+
+[[lean_lib]]
+name = "WiringProbe"
