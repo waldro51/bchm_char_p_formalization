@@ -1,89 +1,112 @@
-# Comparator test, unconditional
+# Unconditional canonical ring comparator
 
-This branch adds the resolution-of-singularities library to the project so
-that the canonical ring theorem can be certified with no hypothesis:
+**Status — configured and source-checked.** No Lean build or comparator run
+has been performed on this branch. Compatibility of the combined proofs is
+unverified.
 
-> The canonical ring of a smooth projective variety of general type over an
-> algebraically closed field of characteristic `p > max(5, dim X)` is
-> finitely generated.
+The target is finite generation of the canonical ring of a smooth projective
+integral variety of general type over an algebraically closed field of
+characteristic `p > max(5, dim X)`. The [challenge](CanonicalRingUnconditional.lean)
+uses Mathlib alone. Compared with [the conditional challenge](CanonicalRingChallenge.lean),
+the theorem drops exactly its first premise, strict log resolution over
+F-finite fields.
 
-**It does not build yet, and nothing on this branch has been built.** The
-library is written for Lean 4.33.1. This project is on Lean 4.37.0-rc1. The
-library has to be ported before the run below can succeed.
+## One Lean and Mathlib environment
 
-## What is on this branch
+Run all commands from the repository root. The two source submodules are
+pinned by Git. Local Lake packages select the sources to use.
 
-| | |
-|---|---|
-| Challenge (trusted) | `CanonicalRingUnconditional.lean`. It is `CanonicalRingChallenge.lean` with the resolution hypothesis deleted and nothing else changed. Mathlib only. It no longer mentions resolution. |
-| Solution (not trusted) | `CanonicalRingUnconditionalSolved.lean`. One line: the conditional theorem applied to the library's resolution theorem. It reads the statement off the conditional theorem with `type_of%` and does not type it again (see below). |
-| Config | `comparator-unconditional.json` |
-| The library | Added to `lakefile.toml` and `lake-manifest.json` at its published commit `f9d0f3ea45aa`. |
-| A rename | The project's stand-in copy of the resolution statement moved from namespace `Desingularization` to `ResolutionInput` (7 lines in 3 Lean files, plus the audit scripts). The library uses the name `Desingularization` itself, and the two cannot be imported together otherwise. |
-| Resolution alone | `comparator/resolution/`: a separate project that certifies the library's theorem under its own Lean 4.33.1. Independent of the port. |
-| Statement diff | `comparator/statement-diff/`: measures whether the resolution statement is the same kernel term in both Lean versions. It is not. Report in `comparator/statement-diff/REPORT.md`. |
+| Input | Revision |
+| --- | --- |
+| [Lean](lean-toolchain) | `leanprover/lean4:v4.37.0-rc1` |
+| [Mathlib](lake-manifest.json) | `6b934b0b2183659763bd0716608b0d4dd9a81cb4` |
+| [Stacks](https://github.com/AxiomMath/Stacks/tree/0fda22615cc667db43a1f335ab21abba659c976e) | `0fda22615cc667db43a1f335ab21abba659c976e` |
+| [Resolution port](https://github.com/marcelolynch/resolutionOfSingularities/tree/9d4634359c68bd8c3158acaa9c2e8a10d5d203b3) | `9d4634359c68bd8c3158acaa9c2e8a10d5d203b3` |
 
-Intended run, once it builds, on Linux with `bubblewrap`, from a fresh clone:
+The [resolution wrapper](Resolution/lakefile.toml) reads the Lean sources of
+[PR #10](https://github.com/CBirkbeck/resolutionOfSingularities/pull/10) under
+BCHM's pins. It ignores the upstream package configuration, which targets
+Lean 4.37.0-rc2 and Mathlib `0c200c9b`. That Mathlib is
+[15 commits ahead](https://github.com/leanprover-community/mathlib4/compare/6b934b0b2183659763bd0716608b0d4dd9a81cb4...0c200c9b54fe785fbaeea52be8f47c60245788bc)
+of the Stacks pin. The earlier rc1 port predates Mathlib's changes to
+`AlgEquiv` already present here. This choice keeps BCHM and Stacks on
+their original toolchain and takes the later proof repairs. Source changes
+may still be needed. Do not use upstream rc2 compiled artifacts.
+
+Both local packages put their outputs under the root `.lake/`, the directory
+the pinned comparator makes writable during builds. The resolution files
+use legacy imports, so the two solution files that import them do too.
+
+## Source checks only
+
+Python 3.11+ and Git suffice. This sequence fetches source and runs no Lean
+or Lake commands. The submodules are large. Use just the first command to
+check the local configuration before fetching them.
 
 ```sh
+python3 -I -B scripts/check_resolution.py --pins-only
 git submodule update --init --depth 1
-lake comparator --config comparator-unconditional.json
+python3 -I -B scripts/check_resolution.py
 ```
 
-## What was tested
+The [script](scripts/check_resolution.py) checks the Git pins, toolchains,
+shared dependency manifests, comparator targets, axiom lists and the
+change to the theorem statement. With the submodules present it also
+checks their revisions and cleanliness, regenerates the resolution
+challenge in memory, checks the eleven definitions in both conditional
+files, and compares the corollary and the Stacks overrides to upstream.
+These are text checks. Only Lean can check elaboration and the proof.
 
-Small probes in scratch copies, under this project's Lean 4.37.0-rc1 and
-Mathlib. None of them is a build of this project or of the library.
+## What the solution imports
 
-| Question | Answer |
-|---|---|
-| Does the library's `Statements.lean` compile unchanged? | Yes. |
-| Is the hypothesis of the conditional theorem the library's statement? | Yes: `CanonicalResolution.LogResolutionFFiniteField = Desingularization.LogResolutionFFiniteField` holds by `rfl`. |
-| Can a `module` file of this project import the library? | No: `cannot import non-module ... from module`. So the solution file is not a `module`, and the stand-in in `BCHM/Session2/ResolutionExternal.lean` cannot simply be replaced by an import. |
-| Can the conditional proof and the library be imported into one file? | Not as they stand. The first clash hit was `environment already contains 'Desingularization.LogResolutionOver'`, hence the rename, which has not been compiled. A text scan of both source trees (no compile) finds a clash the rename does not remove: `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mul` is declared with different statements by the library (`Desingularization/HironakaResolution/Schemes/IdealSheafData.lean:249`) and by Stacks (`StacksFrontier/AlgebraicGeometry/Spaces/EffectiveCartierDivisorSum.lean:98`), and the solution imports both. One side has to rename it, in the port or in a Stacks override. `AlgebraicGeometry.Scheme.Hom.appLE_congr_hom` and `IsRegularLocalRing.isDomain` are declared on both sides with the same statement (the first up to variable names); Lean accepts such a pair only if both elaborate to the same term. Instance names generated by Lean were not scanned. |
-| Is the resolution statement the same kernel term in both Lean versions, so that the library's finished proof could be exported and handed to the comparator here without porting its source? | No. 22% of the 4,895 constants it depends on are unchanged all the way down. `Set`, the basic algebra classes and `Decidable` were restructured in between. Measured in `comparator/statement-diff/`. |
-| Does the challenge's statement, typed again in a file that imports all of Mathlib, give the same kernel term? | No: other type-class instances are picked. Read off the conditional theorem with `type_of%`, it is the same term. Measured on a stand-in for the solution file, in `comparator/statement-diff/`. |
-| Do the library's proofs compile? | Not all. Of the first 126 modules tried, 102 compiled and 24 failed (19%). 106 of them depend only on Mathlib (22 failed); the other 20 import library modules that had compiled (2 failed). Typical errors: `Unknown constant Polynomial.coeff`, changed `TFAE` syntax, type mismatches from Mathlib changes. Stopped there. |
+1. [ResolutionProof.lean](ResolutionProof.lean) imports upstream
+   [ResolutionInt.lean](https://github.com/marcelolynch/resolutionOfSingularities/blob/9d4634359c68bd8c3158acaa9c2e8a10d5d203b3/Desingularization/LogResolution/ResolutionOverIntegers/ResolutionInt.lean).
+   That module proves `strictLogResolutionTheorem`. The two lines from
+   [Main.lean](https://github.com/marcelolynch/resolutionOfSingularities/blob/9d4634359c68bd8c3158acaa9c2e8a10d5d203b3/Desingularization/Main.lean#L62-L63)
+   specialize it to `logResolutionFFiniteField`. A source import scan
+   reached 13,295 resolution modules. Importing the full upstream Main
+   would also redeclare the corollary.
+2. [CanonicalRingChallengeSolved.lean](CanonicalRingChallengeSolved.lean)
+   proves the conditional theorem. Its proof passes resolution through
+   the BCHM argument as a hypothesis. The separate development of
+   `BCHM.theorem_1_2` still contains the admitted input under
+   `ResolutionInput`. The comparator must reject any dependence of the
+   final proof on that admission.
+3. [CanonicalRingUnconditionalSolved.lean](CanonicalRingUnconditionalSolved.lean)
+   applies the conditional theorem to the actual resolution proof.
+   `type_of%` retains the conditional theorem's choice of instances.
+   Re-elaborating the same statement after importing all Mathlib can select
+   different instances, as measured in the [earlier report](comparator/statement-diff/REPORT.md).
 
-## What remains
+The [Stacks package](Stacks/lakefile.toml) selects two additional source
+overrides. Stacks and resolution both declare
+`AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mul`. Resolution assumes
+affineness and reverses the equality. The Stacks copies rename its lemma
+and both uses to `ofIdealTop_mul_stacks`. No proof steps change.
+Other conflicts remain possible, including generated names and
+`AlgebraicGeometry.Scheme.Hom.appLE_congr_hom`, whose statements look the
+same but must elaborate compatibly.
 
-0. **Run `comparator/resolution/` under Lean 4.33.1.** It has not been
-   run. If the library's proof does not pass under its own Lean, a port is
-   wasted.
-1. **Port the library.** For a single machine check no smaller way is
-   known. The library's finished proof can be exported as it is, but it
-   proves the August statement, and the comparator would not accept that as
-   this project's statement, because the definitions under it changed
-   (`comparator/statement-diff/`). 13,291 of the library's files are needed
-   for this one theorem. Of the first 126 files tried, 24 failed (106 of
-   them belong to the first layer of 264, with 22 of the failures), and
-   every failure blocks the
-   files above it, so the amount of work is unknown until it is tried. The
-   port belongs in a fork of the library; then point the `require` in
-   `lakefile.toml` at the fork.
-2. **Build and fix the wiring.** Untested: the rename, the remaining name
-   clash between the library and Stacks (see the table above), and the
-   solution file itself, which cannot be compiled before the port. How the
-   solution states its theorem was tested on a stand-in
-   (`comparator/statement-diff/new/WiringProbe.lean`): typed again it does
-   not match the challenge; read off the conditional challenge with
-   `type_of%` it does. For the real file this carries over if
-   `CanonicalRingChallengeSolved.lean` states `CanonicalRingChallenge` as
-   the same term as `CanonicalRingChallenge.lean`. `scripts/compare_canonical.lean`
-   checks that; it has not been run on this branch.
-3. **Run the comparator.**
+## Later verification on a build machine
 
-All of these need a machine far larger than a laptop.
+Use an isolated non-root Linux environment with `bubblewrap`, no credentials,
+and a clean checkout with initialized submodules. The code can run tactics
+and metaprograms during compilation. The commands below can consume
+substantial resources. Use a fresh checkout for each independent comparator
+run to exclude artifacts from prior experiments.
 
-## Without a port
+| Command from the root | What it checks |
+| --- | --- |
+| `lake build ResolutionInterface` | Optional early check that the resolution hypothesis and upstream proposition agree by `rfl`. Imports Mathlib and the statements, without the two large proof trees. A cold Mathlib build can still be expensive. |
+| `lake comparator --config comparator-resolution.json` | Checks precisely `Desingularization.logResolutionFFiniteField` against the [standalone challenge](comparator/resolution/Challenge.lean) using the shared root toolchain. |
+| `lake comparator --config comparator.json` | Checks the [conditional result](COMPARATOR.md) independently. |
+| `lake comparator --config comparator-unconditional.json` | Checks the complete proof against the Mathlib-only unconditional statement. |
 
-Two separate certificates are possible given hardware, and neither has
-been produced yet: the conditional theorem (branch
-`conditional-comparator`, Lean 4.37.0-rc1) and
-resolution alone (`comparator/resolution/`, Lean 4.33.1). They are checked
-under two different versions of Lean and Mathlib. What joins them would be
-the matching text of eleven definitions, read by a person, and not a kernel
-check. The reader also has to trust that the Mathlib notions underneath
-(sets, rings, schemes) kept their meaning between the two versions. The
-statement diff found changes of representation only, by reading them. That
-is weaker than the unconditional test this branch aims at.
+Only the last run certifies the combined result. Each comparator configuration
+allows only `propext`, `Quot.sound` and `Classical.choice`. The optional
+[interface test](ResolutionInterface.lean) imports a challenge with a
+placeholder proof and is outside the solution imports.
+
+The historical [resolution-only project](comparator/resolution/README.md)
+still targets the original release under Lean 4.33.1. Its Lake configuration
+is independent. The root comparator reuses only its challenge source.

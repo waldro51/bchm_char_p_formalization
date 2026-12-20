@@ -13,15 +13,13 @@
       "configFile": "lakefile.toml"
     },
     {
-      "url": "https://github.com/CBirkbeck/resolutionOfSingularities",
-      "type": "git",
-      "subDir": null,
+      "type": "path",
       "scope": "",
-      "rev": "f9d0f3ea45aac15c4ff1b89bf742a005a3d52b92",
       "name": "Desingularization",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "f9d0f3ea45aac15c4ff1b89bf742a005a3d52b92",
       "inherited": false,
+      "dir": "Resolution",
+      "copy": false,
       "configFile": "lakefile.toml"
     },
     {

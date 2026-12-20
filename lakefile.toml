@@ -12,13 +12,10 @@ maxSynthPendingDepth = 3
 name = "Stacks"
 path = "Stacks"
 
-# The resolution-of-singularities library, at the commit it was published at.
-# It targets Lean 4.33.1 and an older Mathlib and does NOT yet build under
-# this project's toolchain. See UNCONDITIONAL.md.
+# This wrapper uses the pinned resolution sources with the Stacks Mathlib.
 [[require]]
 name = "Desingularization"
-git = "https://github.com/CBirkbeck/resolutionOfSingularities"
-rev = "f9d0f3ea45aac15c4ff1b89bf742a005a3d52b92"
+path = "Resolution"
 
 [[lean_lib]]
 name = "Main"
@@ -42,3 +39,19 @@ name = "CanonicalRingUnconditional"
 
 [[lean_lib]]
 name = "CanonicalRingUnconditionalSolved"
+allowNonModules = true
+
+# Reuse the original Mathlib-only resolution challenge under the root toolchain.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "comparator/resolution"
+allowNonModules = true
+
+[[lean_lib]]
+name = "ResolutionProof"
+allowNonModules = true
+
+# Optional check of definitional equality, isolated from the proofs.
+[[lean_lib]]
+name = "ResolutionInterface"
+allowNonModules = true

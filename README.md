@@ -15,7 +15,14 @@ with finite Frobenius.
   the resolution hypothesis through the relevant BCHM proof terms and
   submits the resulting declarations to Lean's kernel.
 
-## Build and verify
+## Unconditional comparator branch
+
+This branch also connects a pinned source port of strict log resolution
+to the conditional proof. See [UNCONDITIONAL.md](UNCONDITIONAL.md) for
+source-only checks and the separate comparator targets. The combined
+proof has not been compiled or certified.
+
+## Build and verify the conditional result
 
 Install [elan](https://github.com/leanprover/elan) and use the Lean version
 pinned in [lean-toolchain](lean-toolchain). From the project root run
@@ -28,9 +35,11 @@ lean --run scripts/compare_canonical.lean
 lake env lean -j1 scripts/audit_canonical.lean
 ```
 
-The submodule pins [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks).
-The local [Stacks configuration](Stacks/lakefile.toml) selects four proof
-overrides. The first build of the solution compiles a large part of Stacks.
+The submodules pin [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks)
+and the [resolution port](Resolution/lakefile.toml). The local
+[Stacks configuration](Stacks/lakefile.toml) selects four proof overrides
+and two files that rename a conflicting lemma. The first build of the
+solution compiles a large part of Stacks.
 
 The comparison checks the theorem statements and resolution definitions.
 The audit traverses the solution's compiled proof dependencies and allows

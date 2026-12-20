@@ -1,6 +1,6 @@
 # Comparator test, conditional on resolution
 
-This branch sets up one comparator run. It certifies the canonical ring
+A successful run of `comparator.json` certifies the canonical ring
 theorem **assuming** resolution of singularities:
 
 > If strict log resolution holds over fields with finite Frobenius, then the
@@ -48,10 +48,9 @@ project. This needs a large machine.
 
 ## Status
 
-Not run. No build of this project has been done on this branch. Only the
-config was written.
+This comparator has not been run on this branch.
 
 ## What this does not give
 
-The theorem stays conditional. Removing the hypothesis is the subject of the
-branch `unconditional-comparator`.
+The theorem stays conditional. See [UNCONDITIONAL.md](UNCONDITIONAL.md) for
+the separate run that supplies a proof of resolution.
