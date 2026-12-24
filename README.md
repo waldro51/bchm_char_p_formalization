@@ -7,10 +7,22 @@ versions. The conditional theorem assumes strict log resolution over fields with
 finite Frobenius. The unconditional theorem replaces that assumption with a
 [formal proof of it](UNCONDITIONAL.md).
 
-**Status:** both versions compile with Lean 4.37.0-rc1, without errors and with only
-the three standard axioms. A second checker, `con-leche`, accepted the whole
-unconditional proof. It has not yet been certified by the sandboxed comparator.
-See the [results](verification/published/README.md).
+## Verification status
+
+Both versions compile with Lean 4.37.0-rc1. The unconditional proof is not yet
+certified: two checks are still open. Results as of 24 December 2026:
+
+| Check of the unconditional theorem | Result | Details |
+|---|---|---|
+| The whole proof compiles (33,192 modules) | ✅ pass | [resolution](verification/published/resolution/log.txt.gz), [conditional](verification/published/conditional/log.txt.gz), [unconditional](verification/published/unconditional/log.txt.gz) |
+| Only the three standard axioms, no `sorry` used | ✅ pass | [log](verification/published/axioms/log.txt) |
+| It proves exactly the challenge statement | ✅ pass | [report](verification/published/statement/report.json) |
+| A second checker, con-leche, accepts the whole proof | ✅ pass | [log](verification/published/con-leche/log.txt) |
+| Full recheck by Lean's own kernel | ⏸ not finished | [why it was stopped](verification/published/README.md) |
+| Official sandboxed check on Linux | ○ not run | [how to run it](verification/README.md) |
+
+**[Full results](verification/published/README.md)**: every check with its time, memory, log and
+machine. To repeat them, see [verification/](verification/README.md).
 
 ## The conditional theorem
 
