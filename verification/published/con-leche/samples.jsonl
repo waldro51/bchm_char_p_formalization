@@ -1,0 +1,16 @@
+{"t": 0.0, "done": 0, "size": 0, "total_rss": 3817472, "largest_rss": 3817472, "free_memory": 54873636864, "free_disk": 401718317056}
+{"t": 10.2, "done": 0, "size": 0, "total_rss": 9303293952, "largest_rss": 9303293952, "free_memory": 45551255552, "free_disk": 401718255616}
+{"t": 20.3, "done": 0, "size": 0, "total_rss": 10360438784, "largest_rss": 10360438784, "free_memory": 44498583552, "free_disk": 401718255616}
+{"t": 30.5, "done": 0, "size": 0, "total_rss": 10362601472, "largest_rss": 10362601472, "free_memory": 44498206720, "free_disk": 401718255616}
+{"t": 40.8, "done": 0, "size": 0, "total_rss": 10365943808, "largest_rss": 10365943808, "free_memory": 44490719232, "free_disk": 401718255616}
+{"t": 50.7, "done": 0, "size": 0, "total_rss": 10366615552, "largest_rss": 10366615552, "free_memory": 44503891968, "free_disk": 401718255616}
+{"t": 60.9, "done": 0, "size": 0, "total_rss": 10368450560, "largest_rss": 10368450560, "free_memory": 44502450176, "free_disk": 401718255616}
+{"t": 71.0, "done": 0, "size": 0, "total_rss": 10393894912, "largest_rss": 10393894912, "free_memory": 44473679872, "free_disk": 401718255616}
+{"t": 81.2, "done": 0, "size": 0, "total_rss": 10394173440, "largest_rss": 10394173440, "free_memory": 44440764416, "free_disk": 401718251520}
+{"t": 91.3, "done": 0, "size": 0, "total_rss": 10415161344, "largest_rss": 10415161344, "free_memory": 44392546304, "free_disk": 401718251520}
+{"t": 101.3, "done": 0, "size": 0, "total_rss": 10415194112, "largest_rss": 10415194112, "free_memory": 43921670144, "free_disk": 401718251520}
+{"t": 111.5, "done": 0, "size": 0, "total_rss": 10415341568, "largest_rss": 10415341568, "free_memory": 43917524992, "free_disk": 401718251520}
+{"t": 121.7, "done": 0, "size": 0, "total_rss": 10415702016, "largest_rss": 10415702016, "free_memory": 43915870208, "free_disk": 401718251520}
+{"t": 131.9, "done": 0, "size": 0, "total_rss": 10415718400, "largest_rss": 10415718400, "free_memory": 43914788864, "free_disk": 401718251520}
+{"t": 142.1, "done": 0, "size": 0, "total_rss": 10415849472, "largest_rss": 10415849472, "free_memory": 43947474944, "free_disk": 401718251520}
+{"t": 152.3, "done": 0, "size": 0, "total_rss": 10415898624, "largest_rss": 10415898624, "free_memory": 43969839104, "free_disk": 401718251520}

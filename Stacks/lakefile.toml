@@ -1,4 +1,6 @@
 name = "Stacks"
+# The comparator sandbox grants write access only under the root .lake.
+buildDir = "../.lake/build-Stacks"
 version = "0.1.0"
 defaultTargets = ["StacksCore", "StacksFrontier", "Stacks"]
 lintDriver = "batteries/runLinter"
@@ -68,3 +70,13 @@ name = "StacksLimitHigherDirectImage"
 roots = ["StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImage"]
 srcDir = "Overrides"
 leanOptions.weak.linter.longDeclaration = false
+
+# Resolution uses ofIdealTop_mul for an affine lemma with the opposite orientation.
+# These overrides rename only the Stacks lemma and both of its call sites.
+[[lean_lib]]
+name = "StacksCartierDivisorSum"
+roots = [
+  "StacksFrontier.AlgebraicGeometry.Spaces.EffectiveCartierDivisorSum",
+  "StacksFrontier.AlgebraicGeometry.Spaces.EffectiveCartierDivisorSumPullback",
+]
+srcDir = "Overrides"

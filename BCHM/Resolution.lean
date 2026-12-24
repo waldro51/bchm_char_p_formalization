@@ -256,7 +256,7 @@ theorem strictLogResolution {p : ℕ} [Fact p.Prime] [CharP k p]
     apply B.isClosed.isOpen_compl.dense
     exact Set.nonempty_compl.mpr fun h => hb (Closeds.ext h)
   obtain ⟨I,T,π,hs',hπ,_,_,ht,_,ho⟩ :=
-    Desingularization.logResolutionFFiniteField k p hr X.S X.toSpec B hs hi
+    ResolutionInput.logResolutionFFiniteField k p hr X.S X.toSpec B hs hi
   obtain ⟨Y,a,ha⟩ := strictModificationOfBlowup B hb I T π hs' hπ ht ho
   exact ⟨I,Y,a,hs',ha⟩
 

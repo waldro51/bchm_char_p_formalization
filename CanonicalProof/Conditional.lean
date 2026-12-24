@@ -400,7 +400,7 @@ open Lean
 
 namespace CanonicalProof.Replay
 
-private def input := `Desingularization.logResolutionFFiniteField
+private def input := `ResolutionInput.logResolutionFFiniteField
 private def target := `BCHM.theorem_1_2
 
 private structure Plan where
@@ -444,7 +444,7 @@ private def abstractInput (affected : NameSet) (h : Expr) (e : Expr) : Expr :=
 private def replay (ci : ConstantInfo) (affected : NameSet) : CoreM Unit := do
   -- In these declarations the variety lives in the first universe.
   let u :: _ := ci.levelParams | throwError "No universe parameter in {ci.name}."
-  let resolution := mkConst ``Desingularization.LogResolutionFFiniteField [.param u]
+  let resolution := mkConst ``ResolutionInput.LogResolutionFFiniteField [.param u]
   let h := mkFVar (← mkFreshFVarId)
   let name := resultName ci.name
   let type := mkForall `resolution .default resolution (abstractInput affected h ci.type)

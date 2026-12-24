@@ -1,0 +1,6 @@
+{
+  "challenge_module": "CanonicalRingChallenge",
+  "solution_module": "CanonicalRingChallengeSolved",
+  "theorem_names": ["CanonicalRingChallenge"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

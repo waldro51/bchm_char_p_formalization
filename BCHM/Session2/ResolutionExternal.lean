@@ -15,7 +15,7 @@ Its specialization and the comparison with the project definitions are in BCHM.R
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open scoped Classical
 universe u
-namespace Desingularization
+namespace ResolutionInput -- not `Desingularization`, which is the library's own namespace
 
 def IsEffectiveCartier {X : Scheme.{u}} (I : X.IdealSheafData) : Prop :=
   ∀ x : X, ∃ (U : X.affineOpens) (f : Γ(X, U.1)),
@@ -68,5 +68,5 @@ def LogResolutionFFiniteField : Prop :=
 theorem logResolutionFFiniteField : LogResolutionFFiniteField.{u} := by
   sorry
 
-end Desingularization
+end ResolutionInput
 end

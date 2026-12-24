@@ -1,0 +1,28 @@
+{
+  "check": "statement",
+  "state": "fail",
+  "detail": "Judgement: failure. Accepting kernels: none.",
+  "started": "2026-12-24T13:16:28+00:00",
+  "finished": "2026-12-24T15:49:17+00:00",
+  "seconds": 9168.7,
+  "peak_process_bytes": 39369097216,
+  "peak_sampled_sum_bytes": 46445887488,
+  "lowest_free_memory_bytes": 8990015488,
+  "setup_bytes_removed": 0,
+  "threads": 8,
+  "fingerprint": "734b7d9a1d03fd3eefe126832d501a2ec5849ea9a52e24fb4f6d48ca90860e80",
+  "environment": {
+    "cpu": "Apple M2 Max",
+    "cores": 12,
+    "memory_gb": 64,
+    "os": "Darwin 24.6.0 arm64",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "commit": "6094f72545442848d087f4ad9284755f5d5d319c",
+    "uncommitted_changes": true
+  },
+  "problems": [],
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "slowest_modules": [],
+  "largest_modules": [],
+  "sandboxed": false
+}

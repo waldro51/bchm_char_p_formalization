@@ -33,7 +33,7 @@ run_cmd do
       if !seen.contains d then todo := todo.push d
   logInfo m!"Reached {seen.size} declarations. Missing {missing.size}. Axioms {axioms.size}. Direct uses of sorryAx {uses.size}."
   logInfo m!"Axioms {axioms.take 10}. Direct uses {uses.take 10}. Missing {missing.take 5}."
-  unless missing.isEmpty && uses == #[`Desingularization.logResolutionFFiniteField] do
+  unless missing.isEmpty && uses == #[`ResolutionInput.logResolutionFFiniteField] do
     throwError "Incomplete traversal or unexpected admission."
   let allowed := #[`propext, `Classical.choice, `Quot.sound, `sorryAx]
   unless axioms.all allowed.contains do

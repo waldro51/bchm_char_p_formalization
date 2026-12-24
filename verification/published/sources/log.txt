@@ -1,0 +1,4 @@
+OK  leanprover/lean4:v4.37.0-rc1, Mathlib 6b934b0b2183659763bd0716608b0d4dd9a81cb4, shared manifests and Git pins
+OK  comparator targets, axiom lists, unconditional statement and application
+OK  11 definitions, upstream corollary, strict resolution import and Stacks renames
+Source checks only. Lean and the comparator have not been run.

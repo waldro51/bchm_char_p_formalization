@@ -1,0 +1,8 @@
+{"t": 0.0, "done": 0, "size": 0, "total_rss": 32768, "largest_rss": 32768, "free_memory": 52835041280, "free_disk": 449599172608}
+{"t": 10.2, "done": 0, "size": 0, "total_rss": 104808448, "largest_rss": 60882944, "free_memory": 52787822592, "free_disk": 449546530816}
+{"t": 20.2, "done": 0, "size": 0, "total_rss": 596623360, "largest_rss": 571572224, "free_memory": 52757626880, "free_disk": 449397673984}
+{"t": 30.2, "done": 0, "size": 0, "total_rss": 1024770048, "largest_rss": 588857344, "free_memory": 52664565760, "free_disk": 449364115456}
+{"t": 40.3, "done": 0, "size": 0, "total_rss": 811663360, "largest_rss": 711884800, "free_memory": 52498694144, "free_disk": 448636416000}
+{"t": 50.4, "done": 0, "size": 0, "total_rss": 789921792, "largest_rss": 711884800, "free_memory": 52457570304, "free_disk": 446418825216}
+{"t": 60.4, "done": 0, "size": 0, "total_rss": 791232512, "largest_rss": 711884800, "free_memory": 52364558336, "free_disk": 444321996800}
+{"t": 70.6, "done": 0, "size": 0, "total_rss": 810188800, "largest_rss": 711884800, "free_memory": 51922518016, "free_disk": 442045042688}

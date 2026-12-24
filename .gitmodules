@@ -2,3 +2,7 @@
 	path = Stacks/Upstream
 	url = https://github.com/AxiomMath/Stacks.git
 	shallow = true
+[submodule "Resolution/Upstream"]
+	path = Resolution/Upstream
+	url = https://github.com/marcelolynch/resolutionOfSingularities.git
+	shallow = true

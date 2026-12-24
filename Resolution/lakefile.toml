@@ -1,0 +1,21 @@
+# Use the source from the rc2 port with BCHM's rc1 toolchain and Mathlib.
+# Upstream's own package, toolchain, and manifest are outside this workspace.
+name = "Desingularization"
+# The comparator sandbox grants write access only under the root .lake.
+buildDir = "../.lake/build-Desingularization"
+defaultTargets = ["Desingularization"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "6b934b0b2183659763bd0716608b0d4dd9a81cb4"
+
+[[lean_lib]]
+name = "Desingularization"
+srcDir = "Upstream"
+roots = ["Desingularization"]

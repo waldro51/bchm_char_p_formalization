@@ -1,0 +1,36 @@
+{
+  "title": "Finite generation of the canonical ring in characteristic p",
+  "claim": "The canonical ring of a smooth projective variety of general type over an algebraically closed field of characteristic p > max(5, dim X) is finitely generated.",
+  "build_dirs": [".lake/build", ".lake/build-Stacks", ".lake/build-Desingularization"],
+  "sources": [
+    {"prefix": "StacksCore", "dirs": ["Stacks/Overrides", "Stacks/Upstream"], "build": ".lake/build-Stacks"},
+    {"prefix": "StacksFrontier", "dirs": ["Stacks/Overrides", "Stacks/Upstream"], "build": ".lake/build-Stacks"},
+    {"prefix": "Desingularization", "dirs": ["Resolution/Upstream"], "build": ".lake/build-Desingularization"},
+    {"prefix": "", "dirs": ["."], "build": ".lake/build"}
+  ],
+  "submodules": ["Stacks/Upstream", "Resolution/Upstream"],
+  "levels": [
+    {"label": "Certified by the sandboxed comparator", "summary": "The official check accepted a build from scratch.", "needs": ["sources", "comparator"]},
+    {"label": "Compiled and rechecked twice, not yet certified", "summary": "Lean compiled the whole proof without errors. con-leche and Lean's own kernel each rechecked all of it, and it proves exactly the challenge statement.", "needs": ["sources", "unconditional", "axioms", "negative-control", "export-solution", "con-leche", "statement", "kernel"]},
+    {"label": "Compiled and rechecked by con-leche, not yet certified", "summary": "Lean compiled the whole proof without errors. A second checker, con-leche, accepted all of it, and it proves exactly the challenge statement.", "needs": ["sources", "unconditional", "axioms", "negative-control", "export-solution", "con-leche", "statement"]},
+    {"label": "Compiled, not yet rechecked", "summary": "Lean compiled the whole proof without errors, using only the three standard axioms.", "needs": ["sources", "unconditional", "axioms"]}
+  ],
+  "checks": [
+    {"id": "download", "kind": "command", "network": true, "title": "Download pinned sources", "command": ["git", "submodule", "update", "--init", "--depth", "1"], "shows": "Stacks and the resolution library are fetched at the exact commits pinned in Git.", "detail": "Both libraries are at the pinned commits."},
+    {"id": "mathlib-cache", "kind": "command", "network": true, "title": "Download prebuilt Mathlib", "command": ["lake", "exe", "cache", "get"], "shows": "Mathlib comes from its official cache, so this build does not recompile it.", "detail": "Downloaded and unpacked."},
+    {"id": "sources", "kind": "command", "title": "Versions and statement text match", "command": ["python3", "-I", "-B", "scripts/check_resolution.py"], "shows": "Versions are the pinned ones, and the unconditional statement is the conditional one without its resolution hypothesis.", "detail": "All versions and text comparisons agree."},
+    {"id": "interface", "kind": "build", "targets": ["ResolutionInterface"], "title": "The resolution theorem fits ours", "shows": "The resolution statement proved upstream is the one our theorem assumes. No proofs are checked here."},
+    {"id": "resolution", "kind": "build", "targets": ["ResolutionProof"], "title": "Resolution library compiles", "shows": "Lean accepts the proof of strict log resolution under our Lean and Mathlib versions."},
+    {"id": "conditional", "kind": "build", "targets": ["CanonicalRingChallengeSolved"], "title": "Conditional theorem compiles, including Stacks", "shows": "Lean accepts the canonical ring theorem that assumes resolution."},
+    {"id": "unconditional", "kind": "build", "targets": ["CanonicalRingUnconditionalSolved"], "title": "Unconditional theorem compiles", "shows": "Lean accepts the theorem with the resolution hypothesis removed."},
+    {"id": "axioms", "kind": "axioms", "module": "CanonicalRingUnconditionalSolved", "theorem": "CanonicalRingUnconditional", "allowed": ["propext", "Classical.choice", "Quot.sound"], "title": "Only the three standard axioms, no hidden sorry", "shows": "The final proof uses no sorry and no added axiom."},
+    {"id": "negative-control", "kind": "axioms", "module": "CanonicalRingUnconditional", "theorem": "CanonicalRingUnconditional", "must_include": "sorryAx", "title": "The axiom check does catch a sorry", "shows": "The same check, run on the challenge file with its deliberate gap, reports the gap."},
+    {"id": "export-challenge", "kind": "export", "config": "comparator-unconditional.json", "side": "challenge", "title": "Export the challenge", "shows": "The trusted statement is written out as raw Lean terms."},
+    {"id": "export-solution", "kind": "export", "config": "comparator-unconditional.json", "side": "solution", "title": "Export the proof", "shows": "The whole proof is written to one file. Others can compare its SHA-256 with their own."},
+    {"id": "con-leche", "kind": "command", "title": "Second checker, con-leche, accepts the whole proof", "command": ["con-leche", "--verified", "--progress=5%", "{runs}/export-solution.ndjson"], "shows": "A separate proof checker goes through every declaration in the exported proof, from scratch."},
+    {"id": "hashes", "kind": "hashes", "targets": ["CanonicalRingUnconditionalSolved"], "title": "Fingerprints of the compiled files", "shows": "SHA-256 of every compiled module, for comparison with other builds."},
+    {"id": "statement", "kind": "compare", "config": "comparator-unconditional.json", "title": "The proof proves exactly the challenge", "shows": "The comparator finds the same statement in the challenge and in the proof, and only the permitted axioms. Run without its sandbox."},
+    {"id": "kernel", "kind": "kernel", "part_of": "statement", "open": "a full recheck by Lean's own kernel", "title": "Lean's own kernel rechecks the whole proof", "shows": "Lean's kernel goes through the exported proof again, from scratch. It already accepted each file during the build."},
+    {"id": "comparator", "open": "the official sandboxed check on Linux", "kind": "comparator", "config": "comparator-unconditional.json", "title": "Official check: the sandboxed comparator on Linux", "shows": "From a fresh clone, everything including Mathlib is compiled in a sandbox, then the statement, axioms and proof are checked. This is the certifying run."}
+  ]
+}

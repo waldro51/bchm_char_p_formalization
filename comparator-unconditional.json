@@ -1,0 +1,12 @@
+{
+  "challenge_module": "CanonicalRingUnconditional",
+  "solution_module": "CanonicalRingUnconditionalSolved",
+  "theorem_names": [
+    "CanonicalRingUnconditional"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

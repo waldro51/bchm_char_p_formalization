@@ -12,6 +12,11 @@ maxSynthPendingDepth = 3
 name = "Stacks"
 path = "Stacks"
 
+# This wrapper uses the pinned resolution sources with the Stacks Mathlib.
+[[require]]
+name = "Desingularization"
+path = "Resolution"
+
 [[lean_lib]]
 name = "Main"
 
@@ -28,3 +33,25 @@ name = "CanonicalRingChallenge"
 [[lean_lib]]
 name = "CanonicalRingChallengeSolved"
 globs = ["CanonicalRingChallengeSolved", "CanonicalProof.+"]
+
+[[lean_lib]]
+name = "CanonicalRingUnconditional"
+
+[[lean_lib]]
+name = "CanonicalRingUnconditionalSolved"
+allowNonModules = true
+
+# Reuse the original Mathlib-only resolution challenge under the root toolchain.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "comparator/resolution"
+allowNonModules = true
+
+[[lean_lib]]
+name = "ResolutionProof"
+allowNonModules = true
+
+# Optional check of definitional equality, isolated from the proofs.
+[[lean_lib]]
+name = "ResolutionInterface"
+allowNonModules = true

@@ -6,7 +6,7 @@ match the pre-integration source. Moving the definitions to a separate module
 lets the earlier files use them without importing the final proof.
 
 The result depends on one external input,
-[Desingularization.logResolutionFFiniteField](BCHM/Session2/ResolutionExternal.lean#L68).
+[ResolutionInput.logResolutionFFiniteField](BCHM/Session2/ResolutionExternal.lean#L68).
 The file records the attribution to [Bhargav Bhatt’s resolution project](https://www.math.ias.edu/~bhatt/resolutions/).
 The project proves its specialization in [Resolution](BCHM/Resolution.lean).
 The external theorem itself remains admitted.
@@ -57,7 +57,7 @@ A source scan also covered the 17,649 Stacks modules imported by the project.
 
 The [main theorem audit](scripts/audit_main.lean) followed the compiled proof
 across package boundaries. It reached 284,032 declarations with no missing
-references. Only `Desingularization.logResolutionFFiniteField` directly used
+references. Only `ResolutionInput.logResolutionFFiniteField` directly used
 `sorryAx`.
 
 Lean’s `#print axioms BCHM.theorem_1_2` reports `propext`, `sorryAx`,

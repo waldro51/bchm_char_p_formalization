@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ResolutionProof",
+  "theorem_names": ["Desingularization.logResolutionFFiniteField"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

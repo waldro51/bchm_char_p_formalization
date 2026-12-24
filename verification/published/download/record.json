@@ -1,0 +1,27 @@
+{
+  "check": "download",
+  "state": "pass",
+  "detail": "Submodule path 'Stacks/Upstream': checked out '0fda22615cc667db43a1f335ab21abba659c976e'",
+  "started": "2026-12-24T01:12:42+00:00",
+  "finished": "2026-12-24T01:14:16+00:00",
+  "seconds": 94.4,
+  "peak_process_bytes": 404226048,
+  "peak_sampled_sum_bytes": 241238016,
+  "lowest_free_memory_bytes": 52755480576,
+  "setup_bytes_removed": 0,
+  "threads": 8,
+  "fingerprint": "734b7d9a1d03fd3eefe126832d501a2ec5849ea9a52e24fb4f6d48ca90860e80",
+  "environment": {
+    "cpu": "Apple M2 Max",
+    "cores": 12,
+    "memory_gb": 64,
+    "os": "Darwin 24.6.0 arm64",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "commit": "6094f72545442848d087f4ad9284755f5d5d319c",
+    "uncommitted_changes": true
+  },
+  "problems": [],
+  "log_sha256": "2dbd0506f00d44b2b7c05807fdbc58c39305fee7cdecc7d58bbe42d2400cd063",
+  "slowest_modules": [],
+  "largest_modules": []
+}
