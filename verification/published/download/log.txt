@@ -1,0 +1,10 @@
+Submodule 'Resolution/Upstream' (https://github.com/marcelolynch/resolutionOfSingularities.git) registered for path 'Resolution/Upstream'
+Submodule 'Stacks/Upstream' (https://github.com/AxiomMath/Stacks.git) registered for path 'Stacks/Upstream'
+Cloning into '<project>/Resolution/Upstream'...
+Cloning into '<project>/Stacks/Upstream'...
+From https://github.com/marcelolynch/resolutionOfSingularities
+ * branch              9d4634359c68bd8c3158acaa9c2e8a10d5d203b3 -> FETCH_HEAD
+Submodule path 'Resolution/Upstream': checked out '9d4634359c68bd8c3158acaa9c2e8a10d5d203b3'
+From https://github.com/AxiomMath/Stacks
+ * branch                0fda22615cc667db43a1f335ab21abba659c976e -> FETCH_HEAD
+Submodule path 'Stacks/Upstream': checked out '0fda22615cc667db43a1f335ab21abba659c976e'

@@ -1,8 +1,11 @@
 # Unconditional canonical ring comparator
 
-**Status — configured and source-checked.** No Lean build or comparator run
-has been performed on this branch. Compatibility of the combined proofs is
-unverified.
+**Status: compiled and rechecked by `con-leche`, not yet certified.** On
+2026-12-24 all 33,192 modules compiled without errors on one Mac. The final proof
+uses only the three standard axioms, and its statement matches the challenge.
+Lean's own kernel did not finish rechecking the exported proof, because one
+declaration needed more memory than the machine had. The sandboxed comparator
+has not been run. See the [results](verification/published/README.md).
 
 The target is finite generation of the canonical ring of a smooth projective
 integral variety of general type over an algebraically closed field of
@@ -30,8 +33,8 @@ Lean 4.37.0-rc2 and Mathlib `0c200c9b`. That Mathlib is
 [15 commits ahead](https://github.com/leanprover-community/mathlib4/compare/6b934b0b2183659763bd0716608b0d4dd9a81cb4...0c200c9b54fe785fbaeea52be8f47c60245788bc)
 of the Stacks pin. The earlier rc1 port predates Mathlib's changes to
 `AlgEquiv` already present here. This choice keeps BCHM and Stacks on
-their original toolchain and takes the later proof repairs. Source changes
-may still be needed. Do not use upstream rc2 compiled artifacts.
+their original toolchain and takes the later proof repairs. No further source
+changes were needed. Do not use upstream rc2 compiled artifacts.
 
 Both local packages put their outputs under the root `.lake/`, the directory
 the pinned comparator makes writable during builds. The resolution files
@@ -63,7 +66,7 @@ See [preflight tests](comparator/preflight/README.md) for a source check
 that downloads only seven files, a Lean-core comparator test with positive
 and negative controls, and a ten-file test against prebuilt Mathlib.
 The latter checks the interface and six actual proof files changed in the
-resolution port. Neither compiler test has been run on this branch.
+resolution port. Neither compiler test has been run. The full build has.
 
 ## What the solution imports
 
@@ -91,11 +94,13 @@ overrides. Stacks and resolution both declare
 `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mul`. Resolution assumes
 affineness and reverses the equality. The Stacks copies rename its lemma
 and both uses to `ofIdealTop_mul_stacks`. No proof steps change.
-Other conflicts remain possible, including generated names and
-`AlgebraicGeometry.Scheme.Hom.appLE_congr_hom`, whose statements look the
-same but must elaborate compatibly.
+The final build found no other conflicts.
 
-## Later verification on a build machine
+## Certifying run on a build machine
+
+[verification/](verification/README.md) runs these steps with progress monitoring and
+records the results. The comparator ends with the same kernel recheck that ran
+out of memory on a 64 GB machine, so find a fix or allow for far more memory first.
 
 Use an isolated non-root Linux environment with `bubblewrap`, no credentials,
 and a clean checkout with initialized submodules. The code can run tactics

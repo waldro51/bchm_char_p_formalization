@@ -48,7 +48,8 @@ project. This needs a large machine.
 
 ## Status
 
-This comparator has not been run on this branch.
+The proof compiles. See the [results](verification/published/README.md). The
+sandboxed comparator has not been run for this target.
 
 ## What this does not give
 

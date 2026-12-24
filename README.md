@@ -2,8 +2,17 @@
 
 This Lean project studies the canonical ring of a smooth projective integral
 variety of general type over an algebraically closed field of characteristic
-`p > max(5, dim X)`. The theorem assumes strict log resolution over fields
-with finite Frobenius.
+`p > max(5, dim X)`, and proves that it is finitely generated. There are two
+versions. The conditional theorem assumes strict log resolution over fields with
+finite Frobenius. The unconditional theorem replaces that assumption with a
+[formal proof of it](UNCONDITIONAL.md).
+
+**Status:** both versions compile with Lean 4.37.0-rc1, without errors and with only
+the three standard axioms. A second checker, `con-leche`, accepted the whole
+unconditional proof. It has not yet been certified by the sandboxed comparator.
+See the [results](verification/published/README.md).
+
+## The conditional theorem
 
 - [CanonicalRingChallenge.lean](CanonicalRingChallenge.lean) states the
   challenge using mathlib and includes the resolution hypothesis explicitly.
@@ -15,12 +24,15 @@ with finite Frobenius.
   the resolution hypothesis through the relevant BCHM proof terms and
   submits the resulting declarations to Lean's kernel.
 
-## Unconditional comparator branch
+## The unconditional theorem
 
-This branch also connects a pinned source port of strict log resolution
-to the conditional proof. See [UNCONDITIONAL.md](UNCONDITIONAL.md) for
-source-only checks and the separate comparator targets. The combined
-proof has not been compiled or certified.
+[CanonicalRingUnconditionalSolved.lean](CanonicalRingUnconditionalSolved.lean)
+applies the conditional theorem to a pinned source port of strict log
+resolution. Its statement is in
+[CanonicalRingUnconditional.lean](CanonicalRingUnconditional.lean).
+[UNCONDITIONAL.md](UNCONDITIONAL.md) describes the setup and the comparator
+targets. To repeat the build and the checks, see
+[verification/](verification/README.md).
 
 ## Build and verify the conditional result
 

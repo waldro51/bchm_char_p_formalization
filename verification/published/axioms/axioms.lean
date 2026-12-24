@@ -1,0 +1,2 @@
+import CanonicalRingUnconditionalSolved
+#print axioms CanonicalRingUnconditional
