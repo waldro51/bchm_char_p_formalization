@@ -1,10 +1,11 @@
 # Unconditional canonical ring comparator
 
-**Status: compiled and rechecked twice, not yet certified.** On
-2026-12-24 all 33,192 modules compiled without errors on one Mac. The final proof
-uses only the three standard axioms, and its statement matches the challenge.
-`con-leche` and Lean's own kernel each accepted the whole exported proof. The
-sandboxed comparator has not been run. See the
+**Status: certified by the sandboxed comparator.** On 2026-12-25 it accepted a
+fresh clone of commit `10b2f60` on Linux, with everything compiled from source,
+Mathlib included. The statement matches the challenge, the final proof uses only
+the three standard axioms, and Lean's kernel accepted the whole exported proof.
+A separate build on a Mac passed the same checks without the sandbox, and there
+`con-leche` accepted the whole proof too. See the
 [results](verification/published/README.md).
 
 The target is finite generation of the canonical ring of a smooth projective
@@ -99,9 +100,8 @@ The final build found no other conflicts.
 ## Certifying run on a build machine
 
 [verification/](verification/README.md) runs these steps with progress monitoring and
-records the results. The comparator ends with the same kernel recheck that has
-already passed without the sandbox on a 64 GB machine. It took 4 hours there, and
-all processes together used 36 GB of memory.
+records the results. The run of 2026-12-25 took under 10 hours in a virtual machine
+with 10 cores and 48 GB of memory. All processes together used up to 40 GB.
 
 Use an isolated non-root Linux environment with `bubblewrap`, no credentials,
 and a clean checkout with initialized submodules. The code can run tactics

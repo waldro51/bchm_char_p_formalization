@@ -2,9 +2,7 @@
 
 The canonical ring of a smooth projective variety of general type over an algebraically closed field of characteristic p > max(5, dim X) is finitely generated.
 
-**Status: Compiled and rechecked twice, not yet certified.** Lean compiled the whole proof without errors. con-leche and Lean's own kernel each rechecked all of it, and it proves exactly the challenge statement.
-
-**Still open:** the official sandboxed check on Linux.
+**Status: Certified by the sandboxed comparator.** The official check accepted a build from scratch.
 
 | Check | Result | Detail | Time | Largest process | Finished (UTC) | Log |
 |---|---|---|---|---|---|---|
@@ -23,11 +21,12 @@ The canonical ring of a smooth projective variety of general type over an algebr
 | **Fingerprints of the compiled files**<br>SHA-256 of every compiled module, for comparison with other builds. | ✅ pass | 72,986 files, manifest sha256 d9fabd9e6268792fcfaabfda88b4bbb62fd91d46ce665a14b1dccf1ab49029f5 | 1 min 7 s |  | 2026-12-24 22:45 | [log](hashes/log.txt) |
 | **The proof proves exactly the challenge**<br>The comparator finds the same statement in the challenge and in the proof, and only the permitted axioms. Run without its sandbox. | ✅ pass | The statements are identical and no other axioms are used. |  |  | 2026-12-25 02:42 | [report](statement/report.json) |
 | **Lean's own kernel rechecks the whole proof**<br>Lean's kernel goes through the exported proof again, from scratch. It already accepted each file during the build. | ✅ pass | Lean's kernel accepts every declaration in the exported proof. | 3 h 57 min | 20.7 GB | 2026-12-25 02:42 | [report](statement/report.json) |
-| **Official check: the sandboxed comparator on Linux**<br>From a fresh clone, everything including Mathlib is compiled in a sandbox, then the statement, axioms and proof are checked. This is the certifying run. | ○ not run |  |  |  |  |  |
+| **Official check: the sandboxed comparator on Linux**<br>From a fresh clone, everything including Mathlib is compiled in a sandbox, then the statement, axioms and proof are checked. This is the certifying run. | ✅ pass | Judgement: accepted. Accepting kernels: Lean default. | 9 h 38 min | 37.7 GB | 2026-12-25 12:48 | [log](comparator/log.txt) |
 
 ## Machines
 
 - Apple M2 Max, 12 cores, 64 GB of memory, Darwin 24.6.0 arm64. Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release). Commit 8c9fdb9e074c plus uncommitted edits. Source fingerprint d74375ee1702. Checks: download, mathlib-cache, sources, interface, resolution, conditional, unconditional, axioms, negative-control, export-challenge, export-solution, con-leche, hashes, statement, kernel.
+- aarch64, 10 cores, 47 GB of memory, Linux 6.8.0-134-generic aarch64. Lean (version 4.37.0-rc1, aarch64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release). Commit 10b2f60f0cb0. Source fingerprint d74375ee1702. Checks: comparator.
 
 ## Reading this table
 

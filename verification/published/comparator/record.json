@@ -1,0 +1,28 @@
+{
+  "check": "comparator",
+  "state": "pass",
+  "detail": "Judgement: accepted. Accepting kernels: Lean default.",
+  "started": "2026-12-25T03:09:50+00:00",
+  "finished": "2026-12-25T12:48:40+00:00",
+  "seconds": 34729.5,
+  "peak_process_bytes": 37659566080,
+  "peak_sampled_sum_bytes": 39707344896,
+  "lowest_free_memory_bytes": 13415223296,
+  "setup_bytes_removed": 0,
+  "threads": 8,
+  "fingerprint": "d74375ee170244e40b230be859ba46bd9f2a0869206cb2529f6c7142177e089b",
+  "environment": {
+    "cpu": "aarch64",
+    "cores": 10,
+    "memory_gb": 47,
+    "os": "Linux 6.8.0-134-generic aarch64",
+    "lean": "Lean (version 4.37.0-rc1, aarch64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "commit": "10b2f60f0cb09cfd20e10cde14a99ec33b401aa2",
+    "uncommitted_changes": false
+  },
+  "problems": [],
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "slowest_modules": [],
+  "largest_modules": [],
+  "sandboxed": true
+}

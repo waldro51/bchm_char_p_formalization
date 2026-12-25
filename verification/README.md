@@ -57,10 +57,21 @@ fresh clone with submodules and no `.lake`:
 python3 -B verification/verify.py run sources comparator
 ```
 
-It recompiles Mathlib too. The setup files are not deleted during this run, so
-allow several hundred GB of disk. Lean's kernel recheck, its last step, took
-4 hours without the sandbox on our 64 GB machine. Its largest process used 21 GB,
-and all processes together 36 GB. To show the result with the others, copy
+It recompiles Mathlib too. Our run of 2026-12-25 took 9 h 39 min in an Ubuntu 24.04
+virtual machine with 10 cores and 48 GB of memory, on a 64 GB Mac. Compiling took
+4 h 37 min and Lean's kernel recheck, the last step, most of the final 4 h 45 min.
+The largest process used 38 GB and all processes together up to 40 GB. The setup
+files are not deleted during this run, so allow about 220 GB of disk.
+
+Ubuntu 24.04 blocks the sandbox by default. Its package `apparmor-profiles` has a
+profile that allows it for `bwrap` alone:
+
+```sh
+sudo cp /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/
+sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+```
+
+To show the result with the others, copy
 `verification/runs/sources` and `verification/runs/comparator` into the same
 folder of the main checkout, at the same commit, and run `report`.
 
@@ -69,7 +80,9 @@ folder of the main checkout, at the same commit, and run `report`.
 `publish` writes `verification/published/` with the table, a web page, the logs
 and `SHA256SUMS`. It replaces the project path, home folder, user name and host
 name. It commits and uploads nothing, so read the folder before sharing it.
-The copy in this repository holds the results of 2026-12-24. That build reused
+The copy in this repository holds the certifying run of 2026-12-25 and the checks on
+a Mac from 2026-12-24. `comparator/manifest.sha256.gz` lists the SHA-256 of every
+compiled file of the certifying run outside Mathlib. The Mac build reused
 every module that the four new Stacks overrides do not affect, so its compile
 times are short. The build of all modules, about 12 hours, is in commit `40f497c`.
 The exported proof stays in `verification/runs/`. Its hash is in the table.

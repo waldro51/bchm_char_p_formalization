@@ -9,8 +9,9 @@ finite Frobenius. The unconditional theorem replaces that assumption with a
 
 ## Verification status
 
-Both versions compile with Lean 4.37.0-rc1. The unconditional proof is not yet
-certified: the official check is still open. Results as of 24 December 2026:
+Both versions compile with Lean 4.37.0-rc1. The unconditional proof is
+**certified by the sandboxed comparator**: on 25 December 2026 it accepted a
+build from scratch on Linux, Mathlib included, of commit `10b2f60`.
 
 | Check of the unconditional theorem | Result | Details |
 |---|---|---|
@@ -19,7 +20,7 @@ certified: the official check is still open. Results as of 24 December 2026:
 | It proves exactly the challenge statement | ✅ pass | [report](verification/published/statement/report.json) |
 | A second checker, con-leche, accepts the whole proof | ✅ pass | [log](verification/published/con-leche/log.txt) |
 | Full recheck by Lean's own kernel | ✅ pass | [report](verification/published/statement/report.json) |
-| Official sandboxed check on Linux | ○ not run | [how to run it](verification/README.md) |
+| Official sandboxed check on Linux | ✅ pass | [record](verification/published/comparator/record.json), [report](verification/published/comparator/report.json.gz) |
 
 **[Full results](verification/published/README.md)**: every check with its time, memory, log and
 machine. To repeat them, see [verification/](verification/README.md).
