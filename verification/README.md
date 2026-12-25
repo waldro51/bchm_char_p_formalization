@@ -1,7 +1,7 @@
 # Running the checks and sharing the evidence
 
 `verify.py` runs each check, records how it went, and writes one results page
-with a row per check: result, time, largest process, log and hashes. The layout
+with a row per check: result, time, peak memory, log and hashes. The layout
 follows [Andrew Sutherland's verification page](https://math.mit.edu/~drew/grh/)
 for the Lean proof of the Riemann hypothesis. It needs Python 3.11+, elan and Git.
 
@@ -57,7 +57,7 @@ fresh clone with submodules and no `.lake`:
 python3 -B verification/verify.py run sources comparator
 ```
 
-It recompiles Mathlib too. Our run of 2026-12-25 took 9 h 39 min in an Ubuntu 24.04
+It recompiles Mathlib too. Our run of 2026-12-25 took 9 h 38 min in an Ubuntu 24.04
 virtual machine with 10 cores and 48 GB of memory, on a 64 GB Mac. Compiling took
 4 h 37 min and Lean's kernel recheck, the last step, most of the final 4 h 45 min.
 The largest process used 38 GB and all processes together up to 40 GB. The setup

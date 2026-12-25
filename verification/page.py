@@ -27,6 +27,9 @@ def log_link(row, base):
                 return (path / name).relative_to(base).as_posix()
 
 
+PEAK, TOTAL = "Largest single process memory used", "Peak memory, all processes together"
+
+
 def link_name(path):
     return path.rsplit("/", 1)[-1].split(".")[0]
 
@@ -41,7 +44,8 @@ def table(rows, base):
             time += f" in {row['sessions']} sessions"
         yield {"mark": MARKS[row["state"]], "state": row["state"], "title": row["check"]["title"],
                "shows": row["check"]["shows"], "detail": row["detail"] if r else "", "time": time,
-               "peak": size(row["peak"]) if measured else "", "finished": r["finished"][:16].replace("T", " ") if r else "",
+               "peak": size(row["peak"]) if measured else "", "total": size(row["total"]) if measured else "",
+               "finished": r["finished"][:16].replace("T", " ") if r else "",
                "log": log_link(row, base)}
 
 
@@ -65,7 +69,10 @@ NOTES = [
     "Not finished means that the check was stopped before it gave an answer. It is not a rejection.",
     "The source fingerprint covers every file except documentation and this tool. If the files change after a check "
     "ran, its result is shown as outdated and no longer counts.",
-    "Largest process is the most physical memory any single process held. Swapped-out memory is not included. "
+    "Largest single process memory used is the most physical memory that any one process held at one moment.",
+    "Peak memory, all processes together is the highest sum over all processes running at the same moment, sampled "
+    "about every 10 seconds. Lean processes share the compiled files they have open, and the sum counts that memory once "
+    "for each process, so it overstates builds. A short spike can be missed. Neither figure includes swapped-out memory.",
     "Build times add up all sessions of a resumed build.",
     "Formal checks show that the proof establishes the formal statement. People still have to judge whether "
     "that statement says what is intended.",
@@ -77,11 +84,11 @@ def markdown(project, rows, base):
     out = [f"# Verification of: {project.config['title']}", "", project.config["claim"], "",
            f"**Status: {level['label']}.** {level['summary']}".rstrip(), "",
            *([f"**Still open:** {', '.join(left)}.", ""] if (left := still_open(rows)) else []),
-           "| Check | Result | Detail | Time | Largest process | Finished (UTC) | Log |",
-           "|---|---|---|---|---|---|---|"]
+           f"| Check | Result | Detail | Time | {PEAK} | {TOTAL} | Finished (UTC) | Log |",
+           "|---|---|---|---|---|---|---|---|"]
     for t in table(rows, base):
         detail = t["detail"].replace("|", "\\|")
-        out.append(f"| **{t['title']}**<br>{t['shows']} | {t['mark']} | {detail} | {t['time']} | {t['peak']} | "
+        out.append(f"| **{t['title']}**<br>{t['shows']} | {t['mark']} | {detail} | {t['time']} | {t['peak']} | {t['total']} | "
                    f"{t['finished']} | {'[' + link_name(t['log']) + '](' + t['log'] + ')' if t['log'] else ''} |")
     out += ["", "## Machines", ""]
     out += [f"- {text} Checks: {', '.join(ids)}." for text, ids in machines(rows).items()]
@@ -139,7 +146,7 @@ def live_section(project, s):
                  ("Rough time left", duration(s["seconds_left"]) if s["seconds_left"] else "too early to say")]
     if s["samples"]:
         last = s["samples"][-1]
-        facts += [("Largest process so far", size(max(p["largest_rss"] for p in s["samples"]))),
+        facts += [("Largest single process so far", size(max(p["largest_rss"] for p in s["samples"]))),
                   ("Free memory", size(last["free_memory"])), ("Free disk", size(last["free_disk"]))]
     if s["freed_bytes"]:
         facts.append(("Setup files removed", size(s["freed_bytes"])))
@@ -174,11 +181,11 @@ def html_report(project, rows, base, status=None):
         out.append(f"<p><b>Still open:</b> {e(', '.join(left))}.</p>")
     if status:
         out.append(live_section(project, status))
-    out.append("<h2>Checks</h2><div class=scroll><table><tr><th>Check<th>Result<th>Detail<th>Time<th>Largest process<th>Finished (UTC)<th>Log")
+    out.append(f"<h2>Checks</h2><div class=scroll><table><tr><th>Check<th>Result<th>Detail<th>Time<th>{PEAK}<th>{TOTAL}<th>Finished (UTC)<th>Log")
     for t in table(rows, base):
         link = f'<a href="{e(t["log"])}">{link_name(t["log"])}</a>' if t["log"] else ""
         out.append(f'<tr><td>{e(t["title"])}<br><small class=soft>{e(t["shows"])}</small><td class="n {t["state"].replace(" ", "-")}">{t["mark"]}'
-                   f'<td class=d><small>{e(t["detail"])}</small><td class=n>{t["time"]}<td class=n>{t["peak"]}<td class=n>{t["finished"]}<td>{link}')
+                   f'<td class=d><small>{e(t["detail"])}</small><td class=n>{t["time"]}<td class=n>{t["peak"]}<td class=n>{t["total"]}<td class=n>{t["finished"]}<td>{link}')
     out.append("</table></div>")
     if found := machines(rows):
         out.append("<h2>Machines</h2>" + "".join(f"<p>{e(t)} <span class=soft>Checks: {e(', '.join(i))}.</span></p>" for t, i in found.items()))

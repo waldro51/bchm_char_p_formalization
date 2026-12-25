@@ -198,6 +198,8 @@ class Project:
                     continue
                 row.update(record=last, sessions=len(same), seconds=sum(a["seconds"] for a in same),
                            peak=max(a["peak_process_bytes"] for a in same), detail=detail,
+                           # Sampling can miss a short process, but the total is never below the largest one.
+                           total=max(max(a["peak_sampled_sum_bytes"], a["peak_process_bytes"]) for a in same),
                            state=state if last["fingerprint"] == current else "outdated")
             rows.append(row)
         return rows

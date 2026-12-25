@@ -7,6 +7,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -233,6 +234,12 @@ class VerifyTest(unittest.TestCase):
         record = self.check("shell", extra=["--interval", "60"])
         self.assertGreater(record["peak_process_bytes"], 400_000_000)
         self.assertLess(record["peak_process_bytes"], 700_000_000)
+        # The sampler never saw this process, and the total must still not be below it.
+        self.assertLess(record["peak_sampled_sum_bytes"], record["peak_process_bytes"])
+        shown = re.escape(f"{record['peak_process_bytes'] / 1e9:.1f} GB")
+        page = (self.root / "verification/runs/index.html").read_text()
+        self.assertIn("Largest single process memory used", page)
+        self.assertRegex(page, rf"<td class=n>{shown}<td class=n>{shown}<td class=n>")
 
     @unittest.skipUnless(sys.platform == "darwin", "macOS sandbox")
     def test_macos_sandbox(self):
