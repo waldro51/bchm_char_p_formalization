@@ -99,8 +99,9 @@ The final build found no other conflicts.
 ## Certifying run on a build machine
 
 [verification/](verification/README.md) runs these steps with progress monitoring and
-records the results. The comparator ends with the same kernel recheck that ran
-out of memory on a 64 GB machine, so find a fix or allow for far more memory first.
+records the results. The comparator ends with the same kernel recheck that has
+already passed without the sandbox on a 64 GB machine. It took 4 hours there, and
+all processes together used 36 GB of memory.
 
 Use an isolated non-root Linux environment with `bubblewrap`, no credentials,
 and a clean checkout with initialized submodules. The code can run tactics
