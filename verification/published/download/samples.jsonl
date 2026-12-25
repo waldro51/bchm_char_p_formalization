@@ -1,10 +1,1 @@
-{"t": 0.0, "done": 0, "size": 0, "total_rss": 5570560, "largest_rss": 5570560, "free_memory": 53065334784, "free_disk": 451748962304}
-{"t": 10.2, "done": 0, "size": 0, "total_rss": 40353792, "largest_rss": 10993664, "free_memory": 53038825472, "free_disk": 451690123264}
-{"t": 20.2, "done": 0, "size": 0, "total_rss": 32555008, "largest_rss": 7045120, "free_memory": 53044674560, "free_disk": 451596414976}
-{"t": 30.3, "done": 0, "size": 0, "total_rss": 32538624, "largest_rss": 7028736, "free_memory": 52994490368, "free_disk": 451596414976}
-{"t": 40.3, "done": 0, "size": 0, "total_rss": 32538624, "largest_rss": 7028736, "free_memory": 52995883008, "free_disk": 451596414976}
-{"t": 50.3, "done": 0, "size": 0, "total_rss": 32538624, "largest_rss": 7028736, "free_memory": 53043527680, "free_disk": 451596386304}
-{"t": 60.4, "done": 0, "size": 0, "total_rss": 43270144, "largest_rss": 13811712, "free_memory": 53030453248, "free_disk": 451529273344}
-{"t": 70.6, "done": 0, "size": 0, "total_rss": 45744128, "largest_rss": 16285696, "free_memory": 53028372480, "free_disk": 451411832832}
-{"t": 80.6, "done": 0, "size": 0, "total_rss": 104857600, "largest_rss": 94535680, "free_memory": 52782972928, "free_disk": 451125886976}
-{"t": 90.6, "done": 0, "size": 0, "total_rss": 241238016, "largest_rss": 230916096, "free_memory": 52755480576, "free_disk": 450244968448}
+{"t": 0.0, "done": 0, "size": 0, "total_rss": 5734400, "largest_rss": 5734400, "free_memory": 55405297664, "free_disk": 393032699904}

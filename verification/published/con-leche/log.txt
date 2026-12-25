@@ -1,29 +1,29 @@
 con-leche: reading <project>/verification/runs/export-solution.ndjson
-con-leche: parse done: 413541 fold records — the file's 413541, 0 built-in prelude records synthesised t=12.4s (parse 12.4s)
-con-leche: checking: 413541 declarations on 12 workers t=12.4s
-con-leche: check 20678 (5%) t=13.5s busy=11/12
-con-leche: check 41355 (10%) t=15.9s busy=11/12
-con-leche: check 62032 (15%) t=18.4s busy=11/12
-con-leche: check 82709 (20%) t=22.0s busy=11/12
-con-leche: check 103386 (25%) t=26.5s busy=10/12
-con-leche: check 124063 (30%) t=33.5s busy=11/12
-con-leche: check 144740 (35%) t=41.0s busy=11/12
-con-leche: check 165417 (40%) t=50.4s busy=11/12
-con-leche: check 186094 (45%) t=59.2s busy=11/12
-con-leche: check 206771 (50%) t=68.0s busy=11/12
-con-leche: check 227448 (55%) t=79.0s busy=11/12
-con-leche: check 248125 (60%) t=93.9s busy=11/12
-con-leche: check 268802 (65%) t=102.2s busy=11/12
-con-leche: check 289479 (70%) t=108.9s busy=11/12
-con-leche: check 310156 (75%) t=113.9s busy=11/12
-con-leche: check 330833 (80%) t=119.7s busy=11/12
-con-leche: check 351510 (85%) t=126.7s busy=11/12
-con-leche: check 372187 (90%) t=137.0s busy=11/12
-con-leche: check 392864 (95%) t=144.3s busy=11/12
-con-leche: check 413541 (100%) t=155.2s busy=0/12
-con-leche: check done: 413541 declarations t=155.3s (check 142.8s)
-con-leche: done: parse 12.4s, check 142.8s, 12 workers t=155.3s
-con-leche: stats: phases: parse 12.4s (index 0.5s), check 142.8s
-con-leche: stats: check pool: 142.840s wall, 12 workers, 413541 records, busy 1712.690s (99.9%); tail 0.042s after the last start, 12 busy then, 0.077s worker-time in it (15.2%)
-con-leche: stats: slowest checks: 2.893s theorem _private.StacksFrontier.AlgebraicGeometry.EtaleCohomology.PullbackStalk.SheafDescent.0.AlgebraicGeometry.baseChangeCompIso_assoc (#243475); 2.281s theorem Stacks.EtaleCohomology.LimitHigherDirectImage.isHigherDirectImageColimit_zero (#242752); 1.829s theorem Stacks.EtaleCohomology.LimitHigherDirectImage.higherDirectImageDiagramMap_comp_δ (#242562); 1.742s theorem Stacks.EtaleCohomology.LimitHigherDirectImage.projectionMap_comp_δ (#242571); 1.676s theorem Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltedDoubleChart.existsTiltWithProductStructure_of_finiteNormalization (#397607)
-con-leche: accepted 413541 declarations (--verified)
+con-leche: parse done: 413544 fold records — the file's 413544, 0 built-in prelude records synthesised t=12.4s (parse 12.4s)
+con-leche: checking: 413544 declarations on 12 workers t=12.4s
+con-leche: check 20678 (5%) t=13.4s busy=10/12
+con-leche: check 41355 (10%) t=15.8s busy=11/12
+con-leche: check 62032 (15%) t=18.3s busy=11/12
+con-leche: check 82709 (20%) t=22.7s busy=11/12
+con-leche: check 103386 (25%) t=27.3s busy=11/12
+con-leche: check 124064 (30%) t=34.2s busy=11/12
+con-leche: check 144741 (35%) t=41.8s busy=11/12
+con-leche: check 165418 (40%) t=51.4s busy=11/12
+con-leche: check 186095 (45%) t=60.1s busy=11/12
+con-leche: check 206772 (50%) t=68.9s busy=11/12
+con-leche: check 227450 (55%) t=79.8s busy=11/12
+con-leche: check 248127 (60%) t=94.7s busy=11/12
+con-leche: check 268804 (65%) t=102.8s busy=11/12
+con-leche: check 289481 (70%) t=109.5s busy=11/12
+con-leche: check 310158 (75%) t=114.9s busy=11/12
+con-leche: check 330836 (80%) t=126.4s busy=11/12
+con-leche: check 351513 (85%) t=134.1s busy=11/12
+con-leche: check 372190 (90%) t=144.5s busy=11/12
+con-leche: check 392867 (95%) t=151.8s busy=11/12
+con-leche: check 413544 (100%) t=162.7s busy=0/12
+con-leche: check done: 413544 declarations t=162.7s (check 150.3s)
+con-leche: done: parse 12.4s, check 150.3s, 12 workers t=162.7s
+con-leche: stats: phases: parse 12.4s (index 0.5s), check 150.3s
+con-leche: stats: check pool: 150.339s wall, 12 workers, 413544 records, busy 1802.407s (99.9%); tail 0.045s after the last start, 12 busy then, 0.084s worker-time in it (15.6%)
+con-leche: stats: slowest checks: 2.928s theorem _private.StacksFrontier.AlgebraicGeometry.EtaleCohomology.PullbackStalk.SheafDescent.0.AlgebraicGeometry.baseChangeCompIso_assoc (#243479); 2.203s theorem Stacks.EtaleCohomology.LimitHigherDirectImage.isHigherDirectImageColimit_zero (#242756); 1.817s theorem Stacks.EtaleCohomology.LimitHigherDirectImage.higherDirectImageDiagramMap_comp_δ (#242566); 1.741s theorem Stacks.EtaleCohomology.LimitHigherDirectImage.projectionMap_comp_δ (#242575); 1.680s theorem _private.StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitCohomologyRestriction.0.Stacks.EtaleCohomology.LimitSiteBridge.exists_le_restriction_eq_and_eq_zero (#193858)
+con-leche: accepted 413544 declarations (--verified)

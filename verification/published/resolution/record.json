@@ -2,231 +2,29 @@
   "check": "resolution",
   "state": "pass",
   "detail": "13,296 modules, zero errors.",
-  "started": "2026-12-24T01:16:28+00:00",
-  "finished": "2026-12-24T09:05:21+00:00",
-  "seconds": 28130.4,
-  "peak_process_bytes": 8701067264,
-  "peak_sampled_sum_bytes": 27830321152,
-  "lowest_free_memory_bytes": 42979852288,
-  "setup_bytes_removed": 105568682198,
+  "started": "2026-12-24T22:05:22+00:00",
+  "finished": "2026-12-24T22:05:36+00:00",
+  "seconds": 9.6,
+  "peak_process_bytes": 880640000,
+  "peak_sampled_sum_bytes": 3751936,
+  "lowest_free_memory_bytes": 54996090880,
+  "setup_bytes_removed": 0,
   "threads": 8,
-  "fingerprint": "734b7d9a1d03fd3eefe126832d501a2ec5849ea9a52e24fb4f6d48ca90860e80",
+  "fingerprint": "d74375ee170244e40b230be859ba46bd9f2a0869206cb2529f6c7142177e089b",
   "environment": {
     "cpu": "Apple M2 Max",
     "cores": 12,
     "memory_gb": 64,
     "os": "Darwin 24.6.0 arm64",
     "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
-    "commit": "6094f72545442848d087f4ad9284755f5d5d319c",
+    "commit": "8c9fdb9e074cf36055d5149e6c9e20fd7b1d9328",
     "uncommitted_changes": true
   },
   "problems": [],
-  "log_sha256": "e4df0e7fb79b3476f54e3d529d95cf3881a1bd14e289b384a11238bb6edef643",
-  "slowest_modules": [
-    [
-      "Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HahnFieldEmbeddings.WordAction",
-      337.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.AffinoidGenerationOfDecomposition",
-      63.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.ResidueRingExpansion",
-      62.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.NormedSubfield",
-      62.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.EvaluationContinuity",
-      61.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.ExtendByScaling",
-      61.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.LiftedAction",
-      61.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.StabilizerConstantCoeff",
-      60.0
-    ],
-    [
-      "Desingularization.BoundedPowerSeries.BoundedSeriesSupNorm",
-      58.0
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussVariables",
-      57.0
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.GroundChange.CoeffNormBounded",
-      55.0
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.NaturalLifts.ChartTransition",
-      55.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.LiftedMatrixEntry",
-      53.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.BoundedMove",
-      53.0
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.ResolutionAtPrimes.ResolutionByBlowup.ChartNonZeroDivisors",
-      52.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.ProductExponentialFamily",
-      52.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.MonomialSubstitutionOrder",
-      52.0
-    ],
-    [
-      "Desingularization.BoundedPowerSeries.SubstOrderBounds",
-      52.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.BoundedSeriesComposition",
-      52.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.OrthonormalExtension",
-      51.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitutionEchelon",
-      51.0
-    ],
-    [
-      "Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalityOfLinearDisjoint",
-      51.0
-    ],
-    [
-      "Desingularization.LogResolution.OrthonormalFrames.CompletedCoordinates",
-      50.0
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.GroundChange.StableFrameWithinOne",
-      50.0
-    ],
-    [
-      "Desingularization.LogResolution.AdditivePolynomials.TruncatedExponential",
-      49.0
-    ]
-  ],
-  "largest_modules": [
-    [
-      "Desingularization.LogResolution.ThickLocalUniformization.ActionFactorization",
-      5972197376
-    ],
-    [
-      "Desingularization.LogResolution.ThickLocalUniformization.SharpClosureSubfield",
-      5677039616
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiProjectiveLogPrincipalization.RadiusTorsorDescent.TubeCenteredOnLogBlowup",
-      4979277824
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.GradedChartCover.PullbackRegularity",
-      4253925376
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.MixedCharLogResolution.FrameLogResolution.BoundaryWithNoDivisors",
-      4103536640
-    ],
-    [
-      "Desingularization.HironakaResolution.Blowup.AffineBlowupCartier",
-      4067852288
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.CorrespondenceData",
-      3942301696
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.DivisorResolutionByDimension.SameMemberPairs",
-      3911073792
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.DivisorResolutionByDimension.StalkwisePrincipalIdealDomain",
-      3908681728
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.DivisorResolutionByDimension.DivisorialPreimage",
-      3904749568
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.MarkedElkikIdeal.MarkedElkikIdealBlowup",
-      3904077824
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.ProjectiveModels.ProjMapOfGradedHom",
-      3855859712
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.FoldedFieldConditions",
-      3843473408
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussVariables",
-      3843375104
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.LogResolutionOverDedekind.LocalToGlobalLogResolution.CharZeroLogResolution.DivisorResolutionByDimension.InnerDivisorPrincipalization",
-      3805986816
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicLimitsInMaximalIdealPowers",
-      3773153280
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialPairs",
-      3773071360
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseTaylorExpansionOfFold",
-      3769892864
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.CoefficientBounds",
-      3769696256
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.WittVectorBase.EquivariantBoundaryModels.AwayCoordinateRatio",
-      3762192384
-    ],
-    [
-      "Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.UnitDenominatorsAtCenter.ChartElementsCongruence",
-      3744907264
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialInChartToCompletion",
-      3729604608
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationRigidity",
-      3725246464
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.GroundChange.TaylorSeriesResidues",
-      3696623616
-    ],
-    [
-      "Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussNormGroupAlgebra",
-      3696492544
-    ]
-  ],
+  "log_sha256": "3f7502b6ba99b88aa33999cec89530c3362f3ee75f833c71052a1894f9e72e00",
+  "slowest_modules": [],
+  "largest_modules": [],
   "modules": 13296,
-  "built_this_time": 13295,
-  "present_before": 1
+  "built_this_time": 0,
+  "present_before": 13296
 }

@@ -58,9 +58,9 @@ python3 -B verification/verify.py run sources comparator
 ```
 
 It recompiles Mathlib too. The setup files are not deleted during this run, so
-allow several hundred GB of disk. Lean's kernel recheck, its last step, needed
-more than 60 GB of memory for one declaration and did not finish on our 64 GB
-machine. To show the result with the others, copy
+allow several hundred GB of disk. Lean's kernel recheck, its last step, took
+4 hours without the sandbox on our 64 GB machine. Its largest process used 21 GB,
+and all processes together 36 GB. To show the result with the others, copy
 `verification/runs/sources` and `verification/runs/comparator` into the same
 folder of the main checkout, at the same commit, and run `report`.
 
@@ -69,7 +69,9 @@ folder of the main checkout, at the same commit, and run `report`.
 `publish` writes `verification/published/` with the table, a web page, the logs
 and `SHA256SUMS`. It replaces the project path, home folder, user name and host
 name. It commits and uploads nothing, so read the folder before sharing it.
-The copy in this repository holds the results of the build of 2026-12-24.
+The copy in this repository holds the results of 2026-12-24. That build reused
+every module that the four new Stacks overrides do not affect, so its compile
+times are short. The build of all modules, about 12 hours, is in commit `40f497c`.
 The exported proof stays in `verification/runs/`. Its hash is in the table.
 
 ## Tests

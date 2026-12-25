@@ -1,11 +1,11 @@
 # Unconditional canonical ring comparator
 
-**Status: compiled and rechecked by `con-leche`, not yet certified.** On
+**Status: compiled and rechecked twice, not yet certified.** On
 2026-12-24 all 33,192 modules compiled without errors on one Mac. The final proof
 uses only the three standard axioms, and its statement matches the challenge.
-Lean's own kernel did not finish rechecking the exported proof, because one
-declaration needed more memory than the machine had. The sandboxed comparator
-has not been run. See the [results](verification/published/README.md).
+`con-leche` and Lean's own kernel each accepted the whole exported proof. The
+sandboxed comparator has not been run. See the
+[results](verification/published/README.md).
 
 The target is finite generation of the canonical ring of a smooth projective
 integral variety of general type over an algebraically closed field of

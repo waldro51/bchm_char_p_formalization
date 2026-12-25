@@ -1,4 +1,0 @@
-{
-  "reason": "Stopped by hand after 2.5 hours. About 83 minutes in, one declaration drove memory from 17 GB to 60 GB, counting swap, on this 64 GB machine. It had not finished an hour later. Nothing was rejected.",
-  "noted": "2026-12-24T21:22:17+00:00"
-}
