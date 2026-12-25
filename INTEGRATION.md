@@ -34,9 +34,12 @@ smaller dimensions. [InductionSteps](BCHM/InductionSteps.lean) and
 [Induction](BCHM/Induction.lean) construct these inputs during dimension induction.
 No additional hypothesis is passed to the main theorem.
 
-Four [local Stacks proofs](Stacks/Overrides/StacksFrontier) are selected by
-[Stacks/lakefile.toml](Stacks/lakefile.toml). They prove comparison and naturality
-identities before specializing the maps, to reduce the kernel's memory use.
+Eight [local Stacks proofs](Stacks/Overrides/StacksFrontier) are selected by
+[Stacks/lakefile.toml](Stacks/lakefile.toml). They prove identities in a general
+setting before specializing them, to reduce the kernel's time and memory use.
+Four of them compiled upstream but did not finish when Lean's kernel rechecked
+the exported proof, where the definitions that modules hide from each other are
+visible. No statement changes, and no axiom is added.
 The shared Stacks checkout is unchanged.
 
 ## Verification

@@ -71,6 +71,34 @@ roots = ["StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherD
 srcDir = "Overrides"
 leanOptions.weak.linter.longDeclaration = false
 
+# Compute the chart relations over an arbitrary ring before specializing to a quotient.
+[[lean_lib]]
+name = "StacksSmoothAtCriteria"
+roots = ["StacksFrontier.RingTheory.Smoothing.LiftingLemma.SmoothAtCriteria"]
+srcDir = "Overrides"
+leanOptions.weak.linter.longDeclaration = false
+
+# Prove naturality for an arbitrary inverse system before specializing to the completion.
+[[lean_lib]]
+name = "StacksCompletionRestrictOpen"
+roots = ["StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionFunctor.RestrictOpen"]
+srcDir = "Overrides"
+leanOptions.weak.linter.longDeclaration = false
+
+# Transport an arbitrary family of functors before specializing to completions.
+[[lean_lib]]
+name = "StacksExceptionalComparisonTransport"
+roots = ["StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProper.ExceptionalComparisonMapTransportAux"]
+srcDir = "Overrides"
+leanOptions.weak.linter.longDeclaration = false
+
+# Reduce to the underived composite for arbitrary schemes before specializing to spectra.
+[[lean_lib]]
+name = "StacksAffineSpecComposition"
+roots = ["StacksFrontier.AlgebraicGeometry.BaseChange.TorIndependence.AffineSpecComposition"]
+srcDir = "Overrides"
+leanOptions.weak.linter.longDeclaration = false
+
 # Resolution uses ofIdealTop_mul for an affine lemma with the opposite orientation.
 # These overrides rename only the Stacks lemma and both of its call sites.
 [[lean_lib]]

@@ -10,15 +10,15 @@ finite Frobenius. The unconditional theorem replaces that assumption with a
 ## Verification status
 
 Both versions compile with Lean 4.37.0-rc1. The unconditional proof is not yet
-certified: two checks are still open. Results as of 24 December 2026:
+certified: the official check is still open. Results as of 24 December 2026:
 
 | Check of the unconditional theorem | Result | Details |
 |---|---|---|
-| The whole proof compiles (33,192 modules) | ✅ pass | [resolution](verification/published/resolution/log.txt.gz), [conditional](verification/published/conditional/log.txt.gz), [unconditional](verification/published/unconditional/log.txt.gz) |
+| The whole proof compiles (33,192 modules) | ✅ pass | [resolution](verification/published/resolution/log.txt.gz), [conditional](verification/published/conditional/log.txt), [unconditional](verification/published/unconditional/log.txt.gz) |
 | Only the three standard axioms, no `sorry` used | ✅ pass | [log](verification/published/axioms/log.txt) |
 | It proves exactly the challenge statement | ✅ pass | [report](verification/published/statement/report.json) |
 | A second checker, con-leche, accepts the whole proof | ✅ pass | [log](verification/published/con-leche/log.txt) |
-| Full recheck by Lean's own kernel | ⏸ not finished | [why it was stopped](verification/published/README.md) |
+| Full recheck by Lean's own kernel | ✅ pass | [report](verification/published/statement/report.json) |
 | Official sandboxed check on Linux | ○ not run | [how to run it](verification/README.md) |
 
 **[Full results](verification/published/README.md)**: every check with its time, memory, log and
@@ -61,7 +61,7 @@ lake env lean -j1 scripts/audit_canonical.lean
 
 The submodules pin [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks)
 and the [resolution port](Resolution/lakefile.toml). The local
-[Stacks configuration](Stacks/lakefile.toml) selects four proof overrides
+[Stacks configuration](Stacks/lakefile.toml) selects eight proof overrides
 and two files that rename a conflicting lemma. The first build of the
 solution compiles a large part of Stacks.
 
