@@ -2,39 +2,39 @@
   "check": "unconditional",
   "state": "pass",
   "detail": "33,192 modules, zero errors.",
-  "started": "2026-12-24T12:53:43+00:00",
-  "finished": "2026-12-24T12:57:12+00:00",
-  "seconds": 196.7,
-  "peak_process_bytes": 7656308736,
-  "peak_sampled_sum_bytes": 8486600704,
-  "lowest_free_memory_bytes": 47246802944,
+  "started": "2026-12-24T22:22:25+00:00",
+  "finished": "2026-12-24T22:25:59+00:00",
+  "seconds": 199.1,
+  "peak_process_bytes": 7655014400,
+  "peak_sampled_sum_bytes": 8150056960,
+  "lowest_free_memory_bytes": 51340214272,
   "setup_bytes_removed": 31954098,
   "threads": 8,
-  "fingerprint": "734b7d9a1d03fd3eefe126832d501a2ec5849ea9a52e24fb4f6d48ca90860e80",
+  "fingerprint": "d74375ee170244e40b230be859ba46bd9f2a0869206cb2529f6c7142177e089b",
   "environment": {
     "cpu": "Apple M2 Max",
     "cores": 12,
     "memory_gb": 64,
     "os": "Darwin 24.6.0 arm64",
     "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
-    "commit": "6094f72545442848d087f4ad9284755f5d5d319c",
+    "commit": "8c9fdb9e074cf36055d5149e6c9e20fd7b1d9328",
     "uncommitted_changes": true
   },
   "problems": [],
-  "log_sha256": "6a315b781a39fb5f128a36040fc99825d20665ecef8122df318b63aa4d832f40",
+  "log_sha256": "969f30d7a261392ef46d91115a04405609187b3c8f86e0f7d26ed8e6ddb159b6",
   "slowest_modules": [
     [
       "CanonicalRingUnconditionalSolved",
-      173.0
+      175.0
     ]
   ],
   "largest_modules": [
     [
       "CanonicalRingUnconditionalSolved",
-      7075184640
+      6758432768
     ]
   ],
   "modules": 33192,
   "built_this_time": 1,
-  "present_before": 33191
+  "present_before": 33192
 }

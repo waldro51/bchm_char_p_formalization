@@ -2,107 +2,26 @@
   "check": "mathlib-cache",
   "state": "pass",
   "detail": "Already decompressed 9161 file(s)",
-  "started": "2026-12-24T01:14:26+00:00",
-  "finished": "2026-12-24T01:15:43+00:00",
-  "seconds": 76.4,
-  "peak_process_bytes": 823721984,
-  "peak_sampled_sum_bytes": 1024770048,
-  "lowest_free_memory_bytes": 51922518016,
+  "started": "2026-12-24T22:05:02+00:00",
+  "finished": "2026-12-24T22:05:12+00:00",
+  "seconds": 10.2,
+  "peak_process_bytes": 522731520,
+  "peak_sampled_sum_bytes": 583204864,
+  "lowest_free_memory_bytes": 54857646080,
   "setup_bytes_removed": 0,
   "threads": 8,
-  "fingerprint": "734b7d9a1d03fd3eefe126832d501a2ec5849ea9a52e24fb4f6d48ca90860e80",
+  "fingerprint": "d74375ee170244e40b230be859ba46bd9f2a0869206cb2529f6c7142177e089b",
   "environment": {
     "cpu": "Apple M2 Max",
     "cores": 12,
     "memory_gb": 64,
     "os": "Darwin 24.6.0 arm64",
     "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
-    "commit": "6094f72545442848d087f4ad9284755f5d5d319c",
+    "commit": "8c9fdb9e074cf36055d5149e6c9e20fd7b1d9328",
     "uncommitted_changes": true
   },
   "problems": [],
-  "log_sha256": "deb7687519967d1332d2d0f4771a5f694353da6adb458cb36e5e587d75f5d403",
-  "slowest_modules": [
-    [
-      "Cache.Requests",
-      1.4
-    ],
-    [
-      "cache",
-      1.4
-    ],
-    [
-      "Cache.IO",
-      0.806
-    ],
-    [
-      "Batteries.Tactic.OpenPrivate",
-      0.53
-    ],
-    [
-      "Cache.Main",
-      0.48
-    ],
-    [
-      "Cache.Hashing",
-      0.291
-    ],
-    [
-      "Cache.Lean",
-      0.269
-    ],
-    [
-      "Cache.Cli",
-      0.264
-    ],
-    [
-      "Cache.Warning",
-      0.171
-    ],
-    [
-      "Cache.Query",
-      0.158
-    ],
-    [
-      "Cache.Upload.S3",
-      0.154
-    ],
-    [
-      "Cache.Upload.Rclone",
-      0.139
-    ],
-    [
-      "Cache.Marker",
-      0.134
-    ],
-    [
-      "Cache.Location",
-      0.132
-    ],
-    [
-      "Cache.Upload.Curl",
-      0.11900000000000001
-    ],
-    [
-      "Cache.Env",
-      0.113
-    ],
-    [
-      "Cache.Infra",
-      0.098
-    ],
-    [
-      "Cache.Upload.Defs",
-      0.092
-    ],
-    [
-      "Cache.Upload.Azure",
-      0.079
-    ],
-    [
-      "Cache.Upload",
-      0.073
-    ]
-  ],
+  "log_sha256": "aa97cc7d5d288477bc8708b93bfaff4b84ee8bc1e2ac27500685d98792b6aaad",
+  "slowest_modules": [],
   "largest_modules": []
 }

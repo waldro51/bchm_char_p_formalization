@@ -1,7 +1,5 @@
-⚠ [18351/18359] Built CanonicalRingUnconditional (4.9s)
-warning: CanonicalRingUnconditional.lean:40:8: declaration uses `sorry`
-⚠ [18353/18359] Built CanonicalRingChallenge (4.9s)
+⚠ [6119/6328] Replayed CanonicalRingChallenge
 warning: CanonicalRingChallenge.lean:94:8: declaration uses `sorry`
-✔ [18355/18359] Built Desingularization.Statements (26s)
-✔ [18357/18359] Built ResolutionInterface (10s)
+⚠ [6122/6328] Replayed CanonicalRingUnconditional
+warning: CanonicalRingUnconditional.lean:40:8: declaration uses `sorry`
 Build completed successfully (18359 jobs).

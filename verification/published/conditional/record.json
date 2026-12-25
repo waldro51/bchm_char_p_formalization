@@ -2,231 +2,231 @@
   "check": "conditional",
   "state": "pass",
   "detail": "19,895 modules, zero errors.",
-  "started": "2026-12-24T09:05:22+00:00",
-  "finished": "2026-12-24T12:53:42+00:00",
-  "seconds": 13695.0,
-  "peak_process_bytes": 14189133824,
-  "peak_sampled_sum_bytes": 41098362880,
-  "lowest_free_memory_bytes": 24451039232,
-  "setup_bytes_removed": 77721553321,
+  "started": "2026-12-24T22:05:37+00:00",
+  "finished": "2026-12-24T22:22:25+00:00",
+  "seconds": 998.6,
+  "peak_process_bytes": 9785245696,
+  "peak_sampled_sum_bytes": 24829165568,
+  "lowest_free_memory_bytes": 39006928896,
+  "setup_bytes_removed": 4867128532,
   "threads": 8,
-  "fingerprint": "734b7d9a1d03fd3eefe126832d501a2ec5849ea9a52e24fb4f6d48ca90860e80",
+  "fingerprint": "d74375ee170244e40b230be859ba46bd9f2a0869206cb2529f6c7142177e089b",
   "environment": {
     "cpu": "Apple M2 Max",
     "cores": 12,
     "memory_gb": 64,
     "os": "Darwin 24.6.0 arm64",
     "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
-    "commit": "6094f72545442848d087f4ad9284755f5d5d319c",
+    "commit": "8c9fdb9e074cf36055d5149e6c9e20fd7b1d9328",
     "uncommitted_changes": true
   },
   "problems": [],
-  "log_sha256": "445cbbc5be51dacb5734c139340092aaea4887bea3a4cab5c6ab4396d234c06c",
+  "log_sha256": "895c413e939ac3d01a12cc83a7dbc9d08c3f1754bbf7606311e04fd263ecf5ab",
   "slowest_modules": [
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.LerayEdgeInjective",
-      420.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.LAdicLowerShriekTower",
+      109.0
     ],
     [
-      "StacksFrontier.CategoryTheory.Sites.Cohomology.HigherDirectImage.CohomologyPresheafLocallyZero",
-      382.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ConstructibleSheaves.HigherDirectImageExtendScalars",
+      82.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImageCocycle",
-      327.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.LAdicHigherDirectImageShriekLeray",
+      66.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImageDimensionShift",
-      315.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.LowerShriekHomologyBaseChange",
+      62.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.ObstructionLimit",
-      278.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Derived",
+      41.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.PseudoCoherent.FinitePresentationDegreeMinusOne",
-      241.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.RelativeCurveGeneric",
+      34.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.ModuleLimits.MapDescentOverlap",
-      221.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GeometricLAdicUpperVanishing",
+      31.0
     ],
     [
-      "StacksFrontier.Topology.Sheaves.Modules.TensorAndDuals.InternalHom",
-      214.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Unbounded",
+      29.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Simplicial.GroupoidQuasiCoherentComparison",
-      211.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.NagataConstructible",
+      27.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Thickenings.PicardSequence",
-      200.0
+      "CanonicalProof.Conditional",
+      26.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Simplicial.GroupoidNerveDescent",
-      198.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessUnbounded",
+      25.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Groupoids.DescentIso",
-      185.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.LocallyConstantUnibranch",
+      25.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Constructions.ProjConeTwistGlobalMap",
-      164.0
+      "StacksFrontier.AlgebraicGeometry.BaseChange.TorIndependence.AffineSpecComposition",
+      24.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Groupoids.CoinductionAdjunction.Adjunction",
-      162.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleDerivedProperBaseChange",
+      24.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.BaseChangeTransitivity",
-      162.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.CompactSupportPerfectCurveFinite",
+      23.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitQcqsComparison",
-      160.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.AffineLineNagata",
+      22.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.SmoothBaseChange.BaseChangeAllDegrees",
-      158.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionRootsOfUnity",
+      21.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Picard.MultiplicativeFirstCohomologyNaturality",
-      156.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.CompactSupportPerfect",
+      19.0
     ],
     [
-      "StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DirectImageRestrictScalars",
-      155.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionAffine",
+      18.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Spaces.ModulePullbackSpellingBridge",
-      147.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.RightDerivedProperBaseChange",
+      17.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Divisors.Reflexive.CoherentTensorAssoc",
-      144.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ProperVanishing",
+      17.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImageFixedBase",
-      134.0
+      "BCHM.Session2.FoundationsPicard",
+      15.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Simplicial.ZariskiSliceTransitionLocalization",
-      133.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperHenselianFirstCohomologyBijective",
+      14.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Spaces.ChartRestrictionReadingsIso",
-      133.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ClosedFibreFirstCohomologyInjective",
+      14.0
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.TwistGluedProduct.Comparison",
-      130.0
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.CurveFiniteLevelCohomology",
+      14.0
     ]
   ],
   "largest_modules": [
     [
-      "StacksFrontier.AlgebraicGeometry.TwistGluedProduct.Comparison",
-      14187036672
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.RelativeProjInvertibleMorphism.ThetaGlue",
-      11117592576
-    ],
-    [
-      "StacksFrontier.CategoryTheory.Sites.Cohomology.HigherDirectImage.CohomologyPresheafLocallyZero",
-      11115626496
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.SmoothBaseChange.BaseChangeAllDegrees",
-      10744725504
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.Morphism.Twist",
-      9900851200
-    ],
-    [
-      "StacksFrontier.Topology.Sheaves.Modules.TensorAndDuals.InternalHom",
-      9855614976
-    ],
-    [
       "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ConstructibleSheaves.HigherDirectImageExtendScalars",
-      9788129280
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.ObstructionLimit",
-      9337094144
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.TwistChartLocality.ChartGamma",
-      9011642368
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImageDimensionShift",
-      8939651072
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImageCocycle",
-      8696348672
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImageDegreeZeroColimit",
-      8630681600
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.ChartTransNonNested.RelativeProj",
-      8577171456
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.Divisors.Reflexive.CoherentTensorAssoc",
-      8558411776
-    ],
-    [
-      "StacksFrontier.AlgebraicGeometry.MeromorphicGenericPointDecomposition.Globalization",
-      8453947392
+      9784344576
     ],
     [
       "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.LowerShriekHomologyBaseChange",
-      8409333760
+      8255930368
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImageFixedBaseColimit",
-      8309768192
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Derived",
+      6191906816
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Colimits.LimitHigherDirectImageFixedBase",
-      8089174016
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.LAdicHigherDirectImageShriekLeray",
+      5753782272
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.LimitCategory.ModuleSectionsSurjectivity",
-      8088109056
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.LAdicLowerShriekTower",
+      5584551936
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.LerayEdgeInjective",
-      8035319808
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Unbounded",
+      4786241536
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.TwistBaseChange.Iso",
-      7717814272
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.RelativeCurveGeneric",
+      4308271104
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.BaseChangeTransitivity",
-      7688863744
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.GeometricLAdicUpperVanishing",
+      4223533056
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.SmoothBaseChange.Theorem",
-      7639367680
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessUnbounded",
+      4156801024
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.Constructions.ProjConeTwistGlobalMap",
-      7606386688
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionRootsOfUnity",
+      3827302400
     ],
     [
-      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.ConnectingMapDeltaFunctor",
-      7348912128
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.AffineLineNagata",
+      3676749824
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleDerivedProperBaseChange",
+      3670704128
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.RightDerivedProperBaseChange",
+      3597041664
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.LocallyConstantUnibranch",
+      3585589248
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.CompactSupportPerfectCurveFinite",
+      3570909184
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.NagataConstructible",
+      3357327360
+    ],
+    [
+      "CanonicalProof.Conditional",
+      3301605376
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.LimitConstructible",
+      3287973888
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionAffine",
+      3281747968
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionModules.CompactSupportFiniteness",
+      3239837696
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ArtinSchreierSequence.ProperSmoothCurveConstructible",
+      3172204544
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ProperVanishing",
+      3113959424
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.CompactSupportPerfect",
+      3061858304
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.ConstructibleSheaves.RightDerivedConstantUnitBaseChange",
+      3000549376
+    ],
+    [
+      "StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionModules.CompactSupportCurveFiniteness",
+      2998812672
     ]
   ],
   "modules": 19895,
-  "built_this_time": 19895,
-  "present_before": 0
+  "built_this_time": 321,
+  "present_before": 19895
 }

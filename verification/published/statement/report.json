@@ -5,7 +5,7 @@
   {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "kernel_reports":
   {"Lean default":
-   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "failure"}},
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
   "export_solution":
   {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "export_challenge":
@@ -22,4 +22,4 @@
   "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "build_challenge":
   {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
- "judgement": "failure"}
+ "judgement": "accepted"}
